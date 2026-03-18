@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ExecTrack — Republic of Trinidad & Tobago</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/recharts/2.12.7/Recharts.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.344.0/umd/lucide.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { background: #F9FAFB; color: #111827; }
+
+  .flex { display: flex; } .flex-1 { flex: 1; } .flex-col { flex-direction: column; }
+  .items-center { align-items: center; } .items-start { align-items: start; }
+  .justify-between { justify-content: space-between; } .justify-center { justify-content: center; }
+  .gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+  .grid { display: grid; }
+  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .col-span-2 { grid-column: span 2; }
+  .space-y-1 > * + * { margin-top: 4px; } .space-y-2 > * + * { margin-top: 8px; }
+  .space-y-3 > * + * { margin-top: 12px; } .space-y-4 > * + * { margin-top: 16px; }
+  .space-y-5 > * + * { margin-top: 20px; } .space-y-6 > * + * { margin-top: 24px; }
+  .p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; }
+  .p-5 { padding: 20px; } .p-6 { padding: 24px; } .p-8 { padding: 32px; } .p-12 { padding: 48px; }
+  .px-2 { padding-left: 8px; padding-right: 8px; } .px-3 { padding-left: 12px; padding-right: 12px; }
+  .px-4 { padding-left: 16px; padding-right: 16px; } .px-6 { padding-left: 24px; padding-right: 24px; }
+  .py-1 { padding-top: 4px; padding-bottom: 4px; } .py-2 { padding-top: 8px; padding-bottom: 8px; }
+  .py-3 { padding-top: 12px; padding-bottom: 12px; }
+  .mt-0\.5 { margin-top: 2px; } .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; }
+  .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-5 { margin-top: 20px; }
+  .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; }
+  .mb-4 { margin-bottom: 16px; } .ml-1 { margin-left: 4px; } .mr-1\.5 { margin-right: 6px; }
+  .pt-2 { padding-top: 8px; } .pt-4 { padding-top: 16px; }
+  .w-full { width: 100%; } .w-8 { width: 32px; } .w-16 { width: 64px; } .w-20 { width: 80px; } .w-32 { width: 128px; }
+  .h-2 { height: 8px; } .h-screen { height: 100vh; }
+  .max-w-7xl { max-width: 80rem; } .mx-auto { margin-left: auto; margin-right: auto; }
+  .overflow-y-auto { overflow-y: auto; } .overflow-x-auto { overflow-x: auto; }
+  .text-xs { font-size: 12px; line-height: 16px; } .text-sm { font-size: 14px; line-height: 20px; }
+  .text-lg { font-size: 18px; line-height: 28px; } .text-xl { font-size: 20px; line-height: 28px; }
+  .text-2xl { font-size: 24px; line-height: 32px; } .text-3xl { font-size: 30px; line-height: 36px; }
+  .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+  .font-mono { font-family: monospace; }
+  .text-left { text-align: left; } .text-center { text-align: center; } .text-right { text-align: right; }
+  .uppercase { text-transform: uppercase; } .tracking-wide { letter-spacing: 0.025em; }
+  .italic { font-style: italic; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .leading-tight { line-height: 1.25; } .leading-relaxed { line-height: 1.625; }
+  .rounded { border-radius: 4px; } .rounded-lg { border-radius: 8px; } .rounded-xl { border-radius: 12px; }
+  .rounded-full { border-radius: 9999px; }
+  .border { border: 1px solid #E5E7EB; } .border-b { border-bottom: 1px solid #E5E7EB; }
+  .border-t { border-top: 1px solid #E5E7EB; } .border-2 { border: 2px solid; }
+  .border-dashed { border-style: dashed; }
+  .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .shadow-2xl { box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+  .cursor-pointer { cursor: pointer; }
+  .inline { display: inline; } .inline-flex { display: inline-flex; }
+  .relative { position: relative; } .absolute { position: absolute; } .fixed { position: fixed; }
+  .inset-0 { top:0;right:0;bottom:0;left:0; } .z-50 { z-index: 50; }
+  .flex-shrink-0 { flex-shrink: 0; } .max-w-xs { max-width: 320px; }
+  .transition-all { transition: all 0.2s; } .transition-colors { transition: color 0.15s, background 0.15s; }
+  .transition-shadow { transition: box-shadow 0.15s; }
+  .appearance-none { appearance: none; -webkit-appearance: none; }
+
+  .bg-white { background: #FFF; } .bg-gray-50 { background: #F9FAFB; } .bg-gray-100 { background: #F3F4F6; }
+  .bg-gray-200 { background: #E5E7EB; } .bg-blue-50 { background: #EFF6FF; } .bg-blue-100 { background: #DBEAFE; }
+  .bg-blue-600 { background: #2563EB; } .bg-blue-700 { background: #1D4ED8; }
+  .bg-green-50 { background: #F0FDF4; } .bg-green-100 { background: #DCFCE7; }
+  .bg-red-50 { background: #FEF2F2; } .bg-red-100 { background: #FEE2E2; }
+  .bg-yellow-100 { background: #FEF3C7; } .bg-purple-50 { background: #FAF5FF; }
+  .bg-purple-100 { background: #F3E8FF; } .bg-black { background: #000; } .bg-opacity-50 { opacity-backdrop: 0.5; }
+
+  .text-white { color: #FFF; }
+  .text-gray-400 { color: #9CA3AF; } .text-gray-500 { color: #6B7280; } .text-gray-600 { color: #4B5563; }
+  .text-gray-700 { color: #374151; } .text-gray-900 { color: #111827; }
+  .text-blue-600 { color: #2563EB; } .text-blue-700 { color: #1D4ED8; } .text-blue-800 { color: #1E40AF; }
+  .text-blue-500 { color: #3B82F6; }
+  .text-green-600 { color: #16A34A; } .text-green-700 { color: #15803D; } .text-green-500 { color: #22C55E; }
+  .text-red-600 { color: #DC2626; } .text-red-700 { color: #B91C1C; } .text-red-500 { color: #EF4444; }
+  .text-yellow-500 { color: #EAB308; } .text-yellow-600 { color: #CA8A04; } .text-yellow-700 { color: #A16207; }
+  .text-purple-700 { color: #7C3AED; }
+
+  .border-gray-100 { border-color: #F3F4F6; } .border-gray-200 { border-color: #E5E7EB; }
+  .border-gray-300 { border-color: #D1D5DB; } .border-gray-900 { border-color: #111827; }
+  .border-blue-600 { border-color: #2563EB; } .border-red-200 { border-color: #FECACA; }
+  .border-transparent { border-color: transparent; }
+
+  .hover-bg-gray-50:hover { background: #F9FAFB; } .hover-bg-gray-100:hover { background: #F3F4F6; }
+  .hover-bg-blue-50:hover { background: #EFF6FF; } .hover-bg-blue-700:hover { background: #1D4ED8; }
+  .hover-bg-red-100:hover { background: #FEE2E2; }
+  .hover-shadow-md:hover { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  .hover-underline:hover { text-decoration: underline; }
+  .last-border-0:last-child { border: 0; }
+
+  button, select, input, textarea { font-family: inherit; }
+  select, input, textarea { outline: none; }
+  input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px rgba(37,99,235,0.3); border-color: #2563EB; }
+  button:hover { filter: brightness(0.97); }
+  table { border-collapse: collapse; }
+  tr:hover { background: #F9FAFB; }
+
+  .sidebar { width: 256px; background: #FFF; border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; transition: width 0.2s; }
+  .sidebar.collapsed { width: 64px; }
+  .sidebar-nav-btn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; border: none; background: none; cursor: pointer; color: #4B5563; transition: all 0.15s; text-align: left; }
+  .sidebar-nav-btn:hover { background: #F3F4F6; }
+  .sidebar-nav-btn.active { background: #EFF6FF; color: #1D4ED8; }
+
+  .badge { display: inline-flex; align-items: center; border-radius: 9999px; font-weight: 600; font-size: 12px; padding: 2px 10px; }
+  .badge-sm { padding: 1px 8px; font-size: 11px; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; display: inline-block; }
+
+  .progress-bar { width: 100%; background: #E5E7EB; border-radius: 9999px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 9999px; transition: width 0.3s; }
+
+  .card { background: #FFF; border-radius: 8px; border: 1px solid #E5E7EB; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .card.clickable:hover { box-shadow: 0 4px 6px rgba(0,0,0,0.07); cursor: pointer; }
+
+  .modal-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); padding: 16px; }
+  .modal-content { background: #FFF; border-radius: 12px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; width: 100%; max-width: 640px; }
+  .modal-content.wide { max-width: 900px; }
+
+  .tab-btn { padding: 10px 16px; font-size: 14px; font-weight: 500; border: none; background: none; cursor: pointer; border-bottom: 2px solid transparent; color: #6B7280; transition: all 0.15s; }
+  .tab-btn:hover { color: #374151; }
+  .tab-btn.active { border-color: #2563EB; color: #2563EB; }
+
+  input[type=range] { width: 100%; height: 8px; background: #E5E7EB; border-radius: 9999px; outline: none; cursor: pointer; border: none; accent-color: #2563EB; }
+
+  .kpi-card { background: #FFF; border-radius: 8px; border: 1px solid #E5E7EB; box-shadow: 0 1px 2px rgba(0,0,0,0.05); padding: 16px; }
+  .kpi-label { font-size: 11px; font-weight: 500; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .kpi-sub { font-size: 12px; color: #6B7280; margin-top: 2px; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner { width: 48px; height: 48px; border: 4px solid #2563EB; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto; }
+
+  .icon { width: 16px; height: 16px; display: inline-block; vertical-align: middle; }
+  .icon-lg { width: 20px; height: 20px; }
+  .icon-xl { width: 48px; height: 48px; }
+
+  @media (max-width: 1024px) {
+    .grid-cols-5 { grid-template-columns: repeat(3, 1fr); }
+    .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useMemo, useCallback, useEffect } = React;
+const { BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend: RLegend } = Recharts;
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// SVG Icon Components
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const Icon = ({d, size=16, color="currentColor", className=""}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{flexShrink:0}}><path d={d}/></svg>
+);
+
+const Icons = {
+  dashboard: (p) => <Icon {...p} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10" />,
+  clipboard: (p) => <Icon {...p} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2 M9 5a2 2 0 002 2h2a2 2 0 002-2 M9 5a2 2 0 012-2h2a2 2 0 012 2" />,
+  calendar: (p) => <Icon {...p} d="M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" />,
+  shield: (p) => <Icon {...p} d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
+  upload: (p) => <Icon {...p} d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4 M17 8l-5-5-5 5 M12 3v12" />,
+  users: (p) => <Icon {...p} d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M9 7a4 4 0 100-8 4 4 0 000 8 M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75" />,
+  user: (p) => <Icon {...p} d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2 M12 7a4 4 0 100-8 4 4 0 000 8" />,
+  chevronRight: (p) => <Icon {...p} d="M9 18l6-6-6-6" />,
+  chevronLeft: (p) => <Icon {...p} d="M15 18l-6-6 6-6" />,
+  search: (p) => <Icon {...p} d="M11 17.25a6.25 6.25 0 110-12.5 6.25 6.25 0 010 12.5z M16 16l4.5 4.5" />,
+  plus: (p) => <Icon {...p} d="M12 5v14 M5 12h14" />,
+  x: (p) => <Icon {...p} d="M18 6L6 18 M6 6l12 12" />,
+  check: (p) => <Icon {...p} d="M22 11.08V12a10 10 0 11-5.93-9.14 M22 4L12 14.01l-3-3" />,
+  alert: (p) => <Icon {...p} d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z M12 9v4 M12 17h.01" />,
+  clock: (p) => <Icon {...p} d="M12 22a10 10 0 100-20 10 10 0 000 20z M12 6v6l4 2" />,
+  trendUp: (p) => <Icon {...p} d="M23 6l-9.5 9.5-5-5L1 18" />,
+  trendDown: (p) => <Icon {...p} d="M23 18l-9.5-9.5-5 5L1 6" />,
+  minus: (p) => <Icon {...p} d="M5 12h14" />,
+  file: (p) => <Icon {...p} d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8" />,
+  edit: (p) => <Icon {...p} d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7 M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />,
+  bell: (p) => <Icon {...p} d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9 M13.73 21a2 2 0 01-3.46 0" />,
+  menu: (p) => <Icon {...p} d="M3 12h18 M3 6h18 M3 18h18" />,
+  barChart: (p) => <Icon {...p} d="M12 20V10 M18 20V4 M6 20v-4" />,
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// SEED DATA
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const MINISTRIES = [
+  { id: "MOE", name: "Ministry of Education", ps: "Dr. Sandra Williams", color: "#2563EB" },
+  { id: "MOH", name: "Ministry of Health", ps: "Mr. Kester Doyle", color: "#DC2626" },
+  { id: "MOWT", name: "Ministry of Works & Transport", ps: "Mrs. Arlene McComie", color: "#D97706" },
+  { id: "MODT", name: "Ministry of Digital Transformation", ps: "Mr. Devon Doyle", color: "#7C3AED" },
+  { id: "MONS", name: "Ministry of National Security", ps: "Mr. Clive Pegus", color: "#059669" },
+  { id: "MOF", name: "Ministry of Finance", ps: "Mrs. Suzette Taylor", color: "#0891B2" },
+  { id: "MOAG", name: "Ministry of Agriculture", ps: "Mr. Doodnath Singh", color: "#65A30D" },
+  { id: "MOSD", name: "Ministry of Social Development", ps: "Ms. Yvonne Lewis-Trotman", color: "#DB2777" },
+];
+
+const PILLARS = ["Education","Health","Infrastructure","Digital Transformation","National Security","Finance","Agriculture","Social Development"];
+
+const USERS = [
+  { id:"u1", name:"Sourabh Mehta", role:"PMO Admin", ministry:null, email:"sourabh.mehta@opm.gov.tt" },
+  { id:"u2", name:"Dr. Sandra Williams", role:"Ministry Admin", ministry:"MOE", email:"s.williams@moe.gov.tt" },
+  { id:"u3", name:"Keisha Ramoutar", role:"Ministry Reporter", ministry:"MOE", email:"k.ramoutar@moe.gov.tt" },
+  { id:"u4", name:"Mr. Kester Doyle", role:"Ministry Admin", ministry:"MOH", email:"k.doyle@moh.gov.tt" },
+  { id:"u5", name:"Annalise Mohammed", role:"Ministry Reporter", ministry:"MOH", email:"a.mohammed@moh.gov.tt" },
+  { id:"u6", name:"Mrs. Arlene McComie", role:"Ministry Admin", ministry:"MOWT", email:"a.mccomie@mowt.gov.tt" },
+  { id:"u7", name:"Brian Charles", role:"Ministry Reporter", ministry:"MOWT", email:"b.charles@mowt.gov.tt" },
+  { id:"u8", name:"Hon. Prime Minister", role:"Executive (PM)", ministry:null, email:"pm@opm.gov.tt" },
+  { id:"u9", name:"Hon. Minister of Education", role:"Executive (Minister)", ministry:"MOE", email:"minister@moe.gov.tt" },
+  { id:"u10", name:"Mr. Devon Doyle", role:"Ministry Admin", ministry:"MODT", email:"d.doyle@modt.gov.tt" },
+  { id:"u11", name:"Priya Ramnath", role:"Ministry Reporter", ministry:"MODT", email:"p.ramnath@modt.gov.tt" },
+  { id:"u12", name:"Marcus Thompson", role:"Ministry Reporter", ministry:"MONS", email:"m.thompson@mons.gov.tt" },
+];
+
+const gId = (i) => `COM-2026-${String(i).padStart(3,"0")}`;
+
+const COMMITMENTS = [
+  { id:gId(1), title:"Build 10 New Primary Schools in Underserved Communities", ministry:"MOE", pillar:"Education", status:"Green", completion:65, budget:450, budgetUtilization:58, fundingSource:"PSIP", startDate:"2025-09-01", endDate:"2027-06-30", outcome:"Literacy rate improves from 70% to 80% within 5 years", outputs:"10 new primary schools constructed and staffed", kpis:"15,000 additional students enrolled; student-teacher ratio drops from 25:1 to 20:1", reporter:"u3", description:"Construction of 10 new primary schools targeting underserved communities in rural Trinidad and Tobago, including Mayaro, Sangre Grande, Siparia, and Toco regions.", linkedDocs:["Cabinet Note CN-2025-087","PSIP Extract FY2025-26"], source:"Cabinet Decision" },
+  { id:gId(2), title:"National Digital Literacy Programme for Secondary Schools", ministry:"MOE", pillar:"Education", status:"Amber", completion:35, budget:120, budgetUtilization:42, fundingSource:"PSIP + IDB Grant", startDate:"2025-07-01", endDate:"2026-12-31", outcome:"85% of secondary students achieve basic digital competency", outputs:"450 schools equipped with computer labs; 2,000 teachers trained", kpis:"450 labs operational; 2,000 teachers certified; 85% pass rate", reporter:"u3", description:"Comprehensive programme to equip all government secondary schools with modern computer labs and train teachers in digital pedagogy.", linkedDocs:["Cabinet Note CN-2025-054"], source:"Cabinet Decision" },
+  { id:gId(3), title:"ECCE Centre Expansion – 20 New Centres", ministry:"MOE", pillar:"Education", status:"Green", completion:78, budget:85, budgetUtilization:72, fundingSource:"PSIP", startDate:"2025-04-01", endDate:"2026-09-30", outcome:"Universal ECCE access for 3-5 year olds increases from 72% to 90%", outputs:"20 new ECCE centres built and operational", kpis:"4,000 additional ECCE places; 100 new certified teachers", reporter:"u3", description:"Expansion of Early Childhood Care and Education centres across Trinidad and Tobago.", linkedDocs:["PSIP Extract FY2025-26"], source:"PSIP Allocation" },
+  { id:gId(4), title:"Expand Maternal Healthcare Services", ministry:"MOH", pillar:"Health", status:"Amber", completion:40, budget:320, budgetUtilization:35, fundingSource:"PSIP", startDate:"2025-06-01", endDate:"2027-03-31", outcome:"Maternal mortality ratio drops from 67 to 45 per 100,000 live births within 3 years", outputs:"5 maternal health centres established; 50 nurses trained", kpis:"8,000 prenatal visits/year; 100% births attended by skilled staff", reporter:"u5", description:"Establishment of 5 new maternal health centres across Trinidad.", linkedDocs:["Cabinet Note CN-2025-091","WHO Partnership Agreement"], source:"Cabinet Decision" },
+  { id:gId(5), title:"COVID-19 Hospital Surge Capacity Maintenance", ministry:"MOH", pillar:"Health", status:"Red", completion:55, budget:200, budgetUtilization:78, fundingSource:"Emergency Fund", startDate:"2025-01-01", endDate:"2026-06-30", outcome:"Maintain 500-bed surge capacity for pandemic response", outputs:"3 field hospitals maintained; ventilator stockpile refreshed", kpis:"500 beds available in 72 hrs; 200 ventilators operational", reporter:"u5", description:"Maintenance of COVID-era surge capacity infrastructure for future pandemic preparedness.", linkedDocs:["Cabinet Note CN-2025-012"], source:"Cabinet Decision" },
+  { id:gId(6), title:"Primary Healthcare Broadband Connectivity", ministry:"MOH", pillar:"Health", status:"Green", completion:82, budget:45, budgetUtilization:76, fundingSource:"PSIP + World Bank", startDate:"2025-03-01", endDate:"2026-03-31", outcome:"100% of primary health centres connected to national health system", outputs:"112 health centres connected via fibre/wireless broadband", kpis:"112 centres online; 95% uptime; >50 Mbps speed", reporter:"u5", description:"Connectivity project to bring all primary healthcare facilities online.", linkedDocs:["PSIP Extract FY2025-26","World Bank Grant Agreement"], source:"PSIP Allocation" },
+  { id:gId(7), title:"Upgrade Highway 9 (San Fernando to Arima)", ministry:"MOWT", pillar:"Infrastructure", status:"Amber", completion:28, budget:2800, budgetUtilization:22, fundingSource:"PSIP + CDB Loan", startDate:"2025-01-15", endDate:"2028-12-31", outcome:"Commute time south-north reduces by 30%", outputs:"87 km upgraded to 4-lane; 25 interchanges improved", kpis:"92% road surface good; commute 90→63 min; 45K vehicles/day", reporter:"u7", description:"Major highway upgrade spanning 87 km from San Fernando to Arima.", linkedDocs:["Cabinet Note CN-2024-203","CDB Loan Agreement"], source:"Cabinet Decision" },
+  { id:gId(8), title:"Arima Hospital Expansion – Phase 2", ministry:"MOH", pillar:"Health", status:"Amber", completion:45, budget:580, budgetUtilization:38, fundingSource:"PSIP", startDate:"2025-03-01", endDate:"2027-09-30", outcome:"Hospital capacity 200→450 beds; specialist services expanded", outputs:"250-bed wing; new ICU; radiology suite; surgical theatre", kpis:"250 beds; 6 specialist clinics; 30% less wait time", reporter:"u5", description:"Phase 2 expansion of Arima Hospital including new ICU and specialist wing.", linkedDocs:["Cabinet Note CN-2025-033"], source:"Cabinet Decision" },
+  { id:gId(9), title:"National Digital Identity System", ministry:"MODT", pillar:"Digital Transformation", status:"Green", completion:52, budget:350, budgetUtilization:45, fundingSource:"PSIP + IDB", startDate:"2025-04-01", endDate:"2027-12-31", outcome:"95% population has verifiable digital identity", outputs:"Digital ID system operational; 1.2M citizens enrolled Phase 1", kpis:"1.2M active IDs; 500K monthly logins; $200M efficiency gains", reporter:"u11", description:"Build a national digital identity system for Trinidad and Tobago citizens.", linkedDocs:["Cabinet Note CN-2025-067","IDB Agreement"], source:"Cabinet Decision" },
+  { id:gId(10), title:"Digitize All Government Services", ministry:"MODT", pillar:"Digital Transformation", status:"Green", completion:38, budget:180, budgetUtilization:30, fundingSource:"PSIP", startDate:"2025-06-01", endDate:"2027-06-30", outcome:"80% of citizen-facing services available online", outputs:"200 services digitized; citizen portal launched", kpis:"200 services online; 500K users; 60% digital uptake", reporter:"u11", description:"Comprehensive digitization of government services.", linkedDocs:["Cabinet Note CN-2025-078"], source:"Ministerial Directive" },
+  { id:gId(11), title:"Reduce Serious Crime – Multi-Agency Initiative", ministry:"MONS", pillar:"National Security", status:"Red", completion:22, budget:650, budgetUtilization:18, fundingSource:"PSIP + Recurrent", startDate:"2025-01-01", endDate:"2027-12-31", outcome:"Serious crime drops 25%; citizen confidence 35%→60%", outputs:"5 police stations; 500 officers trained; crime intel system", kpis:"500 officers; response 18→12 min; 75% crimes solved in 6 months", reporter:"u12", description:"Multi-agency initiative to reduce serious crime.", linkedDocs:["Cabinet Note CN-2025-015"], source:"Cabinet Decision" },
+  { id:gId(12), title:"Port of Spain Waterfront Rehabilitation", ministry:"MOWT", pillar:"Infrastructure", status:"Green", completion:70, budget:420, budgetUtilization:62, fundingSource:"PSIP", startDate:"2025-02-01", endDate:"2026-12-31", outcome:"40% increase in visitor traffic", outputs:"2.5 km promenade; 3 parks; marina; cultural centre", kpis:"40% visitors; 200 jobs; $50M annual activity", reporter:"u7", description:"Comprehensive rehabilitation of Port of Spain waterfront area.", linkedDocs:["Cabinet Note CN-2024-198"], source:"Cabinet Decision" },
+  { id:gId(13), title:"Solomon Hochoy Highway Interchange Upgrade", ministry:"MOWT", pillar:"Infrastructure", status:"Amber", completion:33, budget:780, budgetUtilization:28, fundingSource:"PSIP + CDB", startDate:"2025-05-01", endDate:"2027-12-31", outcome:"45% congestion reduction at 5 major interchanges", outputs:"5 interchanges redesigned; smart traffic system", kpis:"45% less congestion; -20 min travel; zero-fatality design", reporter:"u7", description:"Upgrade of 5 key interchanges on the Solomon Hochoy Highway.", linkedDocs:["Cabinet Note CN-2025-042"], source:"PSIP Allocation" },
+  { id:gId(14), title:"National Cybersecurity Framework", ministry:"MONS", pillar:"National Security", status:"Green", completion:60, budget:95, budgetUtilization:55, fundingSource:"PSIP + OAS Grant", startDate:"2025-04-01", endDate:"2026-09-30", outcome:"T&T achieves Tier 2 on Global Cybersecurity Index", outputs:"National CERT established; legislation drafted; 500 officers trained", kpis:"CERT 24/7; 500 certified; 3 cyber exercises", reporter:"u12", description:"Establish national cybersecurity capabilities.", linkedDocs:["Cabinet Note CN-2025-055"], source:"Cabinet Decision" },
+  { id:gId(15), title:"School Nutrition Programme Expansion", ministry:"MOE", pillar:"Education", status:"Green", completion:85, budget:65, budgetUtilization:80, fundingSource:"Recurrent", startDate:"2025-01-15", endDate:"2026-07-31", outcome:"Zero student hunger; improved attendance", outputs:"120 additional schools; 35,000 daily meals", kpis:"35,000 meals/day; 95% attendance at participating schools", reporter:"u3", description:"Expansion of school nutrition programme.", linkedDocs:["Cabinet Note CN-2024-189"], source:"Cabinet Decision" },
+  { id:gId(16), title:"Tobago Hospital Modernization", ministry:"MOH", pillar:"Health", status:"Red", completion:15, budget:920, budgetUtilization:8, fundingSource:"PSIP", startDate:"2025-06-01", endDate:"2028-06-30", outcome:"Tobago residents access specialist care locally (reduce med-evac 60%)", outputs:"New 300-bed hospital with trauma centre, MRI, specialist clinics", kpis:"300 beds; 60% less med-evac; 90% patient satisfaction", reporter:"u5", description:"Construction of modern hospital in Tobago.", linkedDocs:["Cabinet Note CN-2025-101"], source:"Cabinet Decision" },
+  { id:gId(17), title:"Flood Mitigation – South Trinidad Drainage", ministry:"MOWT", pillar:"Infrastructure", status:"Green", completion:55, budget:340, budgetUtilization:48, fundingSource:"PSIP + Green Climate Fund", startDate:"2025-03-01", endDate:"2027-03-31", outcome:"Flood events in South Trinidad reduced by 60%", outputs:"45 km drainage; 12 pump stations; 3 retention ponds", kpis:"60% fewer floods; 10,000 households protected", reporter:"u7", description:"Major drainage infrastructure for South Trinidad.", linkedDocs:["Cabinet Note CN-2025-029"], source:"PSIP Allocation" },
+  { id:gId(18), title:"ttconnect Government Service Centres", ministry:"MODT", pillar:"Digital Transformation", status:"Amber", completion:42, budget:75, budgetUtilization:38, fundingSource:"PSIP", startDate:"2025-05-01", endDate:"2026-12-31", outcome:"80% government services at one-stop centres", outputs:"15 new centres; digital kiosks; trained staff", kpis:"15 centres; 100K monthly visitors; 80% first-visit resolution", reporter:"u11", description:"Expansion of ttconnect one-stop government service centres.", linkedDocs:["Cabinet Note CN-2025-061"], source:"Ministerial Directive" },
+  { id:gId(19), title:"CCTV & Smart Policing Network", ministry:"MONS", pillar:"National Security", status:"Amber", completion:30, budget:280, budgetUtilization:25, fundingSource:"PSIP", startDate:"2025-07-01", endDate:"2027-06-30", outcome:"40% increase in crime detection in covered areas", outputs:"5,000 CCTV cameras; AI analytics; command centre", kpis:"5,000 cameras; 40% detection increase; 15-min response", reporter:"u12", description:"Island-wide CCTV with AI analytics for crime prevention.", linkedDocs:["Cabinet Note CN-2025-072"], source:"Cabinet Decision" },
+  { id:gId(20), title:"Teacher Training Modernization Programme", ministry:"MOE", pillar:"Education", status:"Green", completion:48, budget:55, budgetUtilization:40, fundingSource:"Recurrent + UNESCO", startDate:"2025-08-01", endDate:"2027-07-31", outcome:"Teaching quality index improves 30%", outputs:"3,000 teachers certified; 50 master trainers", kpis:"3,000 certified; 50 master trainers; 30% quality improvement", reporter:"u3", description:"Comprehensive teacher retraining in modern methodologies.", linkedDocs:["Cabinet Note CN-2025-083"], source:"Cabinet Decision" },
+  { id:gId(21), title:"Public Sector Broadband Backbone", ministry:"MODT", pillar:"Digital Transformation", status:"Green", completion:68, budget:290, budgetUtilization:60, fundingSource:"PSIP + CDB", startDate:"2025-01-01", endDate:"2026-12-31", outcome:"All gov buildings at 1 Gbps; 50 public WiFi locations", outputs:"Fibre to 400 buildings; 50 WiFi hotspots", kpis:"400 buildings; 50 hotspots; 99.5% uptime", reporter:"u11", description:"National fibre backbone for government buildings.", linkedDocs:["Cabinet Note CN-2024-175"], source:"PSIP Allocation" },
+  { id:gId(22), title:"Water Distribution Network Rehabilitation", ministry:"MOWT", pillar:"Infrastructure", status:"Red", completion:18, budget:1200, budgetUtilization:12, fundingSource:"PSIP + IDB Loan", startDate:"2025-04-01", endDate:"2028-12-31", outcome:"24/7 water supply to 90% of population (from 60%)", outputs:"300 km pipes; 15 pump stations; 200K smart meters", kpis:"90% 24/7 supply; 40% less non-revenue water", reporter:"u7", description:"Rehabilitation of aging water distribution infrastructure.", linkedDocs:["Cabinet Note CN-2025-045"], source:"Cabinet Decision" },
+  { id:gId(23), title:"Agricultural Diversification & Food Security", ministry:"MOAG", pillar:"Agriculture", status:"Amber", completion:25, budget:180, budgetUtilization:20, fundingSource:"PSIP + FAO", startDate:"2025-06-01", endDate:"2027-12-31", outcome:"Domestic food production increases 35%", outputs:"5,000 acres; 200 cooperatives; 3 agro-processing facilities", kpis:"35% production increase; $500M import reduction", reporter:"u3", description:"Increase domestic food production.", linkedDocs:["Cabinet Note CN-2025-088"], source:"Cabinet Decision" },
+  { id:gId(24), title:"Social Safety Net Digitization", ministry:"MOSD", pillar:"Social Development", status:"Green", completion:55, budget:45, budgetUtilization:48, fundingSource:"PSIP + World Bank", startDate:"2025-05-01", endDate:"2026-09-30", outcome:"100% social grants digital; fraud reduced 80%", outputs:"Digital platform; biometric verification; beneficiary registry", kpis:"100% digital; 80% less fraud; 48-hr processing", reporter:"u3", description:"Digitize all social safety net payments.", linkedDocs:["Cabinet Note CN-2025-095"], source:"Cabinet Decision" },
+  { id:gId(25), title:"East-West Corridor Bus Rapid Transit", ministry:"MOWT", pillar:"Infrastructure", status:"Amber", completion:12, budget:1500, budgetUtilization:8, fundingSource:"PSIP + CDB + IDB", startDate:"2025-09-01", endDate:"2029-06-30", outcome:"Transit ridership doubles; corridor commute cut 40%", outputs:"25 km bus lanes; 30 stations; 100 electric buses", kpis:"100% ridership increase; 40% commute reduction", reporter:"u7", description:"Bus Rapid Transit from Chaguanas to Port of Spain.", linkedDocs:["Cabinet Note CN-2025-110"], source:"Cabinet Decision" },
+];
+
+const MONTHS = ["Oct 2025","Nov 2025","Dec 2025","Jan 2026","Feb 2026","Mar 2026"];
+const genUpdates = (c) => {
+  const u = [], base = Math.max(0, c.completion - 30);
+  for (let i=0;i<6;i++) {
+    const comp = Math.min(100, base + Math.round((c.completion-base)*(i+1)/6));
+    let s = comp > 50 ? "Green" : comp > 30 ? "Amber" : "Red";
+    if (c.status==="Green") s="Green"; if (c.status==="Red"&&i>3) s="Red"; if (c.status==="Amber"&&i>2) s="Amber";
+    u.push({month:MONTHS[i],status:s,completion:comp,narrative:`Progress update for ${MONTHS[i]}. Key activities completed this period include ongoing implementation work and stakeholder coordination.`,budgetUtil:Math.round(c.budgetUtilization*(i+1)/6),submittedBy:c.reporter,submittedDate:`${MONTHS[i].split(" ")[1]}-${MONTHS[i].split(" ")[0].substring(0,3)}-14`});
+  }
+  return u;
+};
+
+const STATUS_COLORS = {Green:"#16A34A",Amber:"#D97706",Red:"#DC2626"};
+const STATUS_BG = {Green:"#DCFCE7",Amber:"#FEF3C7",Red:"#FEE2E2"};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// COMPONENTS
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const Badge = ({status, small}) => (
+  <span className="badge" style={{backgroundColor:STATUS_BG[status],color:STATUS_COLORS[status],fontSize:small?11:12,padding:small?"1px 8px":"2px 10px"}}>
+    <span className="badge-dot" style={{backgroundColor:STATUS_COLORS[status]}}></span>{status}
+  </span>
+);
+
+const Card = ({children, className="", onClick}) => (
+  <div className={`card ${onClick?"clickable":""} ${className}`} onClick={onClick} style={{padding:0}}>{children}</div>
+);
+
+const KPICard = ({label, value, sub, color, icon: IconFn}) => (
+  <div className="kpi-card">
+    <div className="flex items-center justify-between" style={{marginBottom:8}}>
+      <span className="kpi-label">{label}</span>
+      {IconFn && <IconFn size={16} color="#9CA3AF" />}
+    </div>
+    <div className="kpi-value" style={{color:color||"#1F2937"}}>{value}</div>
+    {sub && <div className="kpi-sub">{sub}</div>}
+  </div>
+);
+
+const ProgressBar = ({value, color}) => (
+  <div className="progress-bar"><div className="progress-fill" style={{width:`${value}%`,backgroundColor:color||"#2563EB"}}></div></div>
+);
+
+const Modal = ({open, onClose, title, children}) => {
+  if (!open) return null;
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={e=>e.stopPropagation()}>
+        <div className="flex items-center justify-between" style={{padding:20,borderBottom:"1px solid #E5E7EB"}}>
+          <h2 style={{fontSize:18,fontWeight:600}}>{title}</h2>
+          <button onClick={onClose} style={{padding:4,border:"none",background:"none",cursor:"pointer"}}><Icons.x size={20} color="#6B7280" /></button>
+        </div>
+        <div style={{padding:20}}>{children}</div>
+      </div>
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// EXECUTIVE DASHBOARD
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const Dashboard = ({commitments, onDrillDown, onViewCommitment}) => {
+  const total=commitments.length, green=commitments.filter(c=>c.status==="Green").length,
+    amber=commitments.filter(c=>c.status==="Amber").length, red=commitments.filter(c=>c.status==="Red").length;
+
+  const mStats = MINISTRIES.map(m=>{
+    const mc=commitments.filter(c=>c.ministry===m.id);
+    return {name:m.name.replace("Ministry of ",""),id:m.id,total:mc.length,green:mc.filter(c=>c.status==="Green").length,amber:mc.filter(c=>c.status==="Amber").length,red:mc.filter(c=>c.status==="Red").length,compliance:m.id==="MONS"?75:m.id==="MOH"?83:95};
+  }).filter(m=>m.total>0);
+
+  const pillarData = PILLARS.map(p=>{
+    const pc=commitments.filter(c=>c.pillar===p);
+    return {name:p.length>14?p.substring(0,14)+"…":p,green:pc.filter(c=>c.status==="Green").length,amber:pc.filter(c=>c.status==="Amber").length,red:pc.filter(c=>c.status==="Red").length};
+  }).filter(p=>p.green+p.amber+p.red>0);
+
+  const pieData=[{name:"Green",value:green,color:"#16A34A"},{name:"Amber",value:amber,color:"#D97706"},{name:"Red",value:red,color:"#DC2626"}];
+
+  const changes = [
+    {commitment:"Tobago Hospital Modernization",from:"Amber",to:"Red",time:"2h ago"},
+    {commitment:"CCTV & Smart Policing Network",from:"Green",to:"Amber",time:"6h ago"},
+    {commitment:"Arima Hospital Expansion",from:"Green",to:"Amber",time:"1d ago"},
+    {commitment:"Primary Healthcare Broadband",from:"Amber",to:"Green",time:"1d ago"},
+    {commitment:"School Nutrition Programme",from:"Amber",to:"Green",time:"2d ago"},
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div><h1 style={{fontSize:24,fontWeight:700,color:"#111827"}}>Executive Dashboard</h1><p style={{fontSize:13,color:"#6B7280",marginTop:4}}>Real-time overview — March 2026</p></div>
+        <div className="flex items-center gap-2" style={{fontSize:12,color:"#6B7280",background:"#F9FAFB",padding:"6px 12px",borderRadius:20}}><Icons.clock size={14} />Last updated: Mar 18, 2026 — 9:45 AM</div>
+      </div>
+      <div className="grid grid-cols-5 gap-4">
+        <KPICard label="Total Commitments" value={total} icon={Icons.clipboard} />
+        <KPICard label="On Track" value={`${Math.round(green/total*100)}%`} sub={`${green} commitments`} color="#16A34A" icon={Icons.check} />
+        <KPICard label="At Risk" value={`${Math.round(amber/total*100)}%`} sub={`${amber} commitments`} color="#D97706" icon={Icons.alert} />
+        <KPICard label="Delayed" value={`${Math.round(red/total*100)}%`} sub={`${red} commitments`} color="#DC2626" icon={Icons.alert} />
+        <KPICard label="Compliance" value="88%" sub="21/24 ministries" color="#2563EB" icon={Icons.shield} />
+      </div>
+      <div className="grid grid-cols-3 gap-6">
+        <Card className="col-span-2"><div style={{padding:20}}>
+          <h3 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Ministry Performance</h3>
+          <table style={{width:"100%",fontSize:13}}>
+            <thead><tr style={{borderBottom:"1px solid #E5E7EB"}}>
+              <th style={{textAlign:"left",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Ministry</th>
+              <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Total</th>
+              <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#16A34A"}}>G</th>
+              <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#D97706"}}>A</th>
+              <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#DC2626"}}>R</th>
+              <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Compliance</th>
+              <th style={{width:24}}></th>
+            </tr></thead>
+            <tbody>{mStats.map(m=>(
+              <tr key={m.id} style={{borderBottom:"1px solid #F3F4F6",cursor:"pointer"}} onClick={()=>onDrillDown(m.id)}>
+                <td style={{padding:"10px 0",fontWeight:500}}>{m.name}</td>
+                <td style={{textAlign:"center"}}>{m.total}</td>
+                <td style={{textAlign:"center",color:"#16A34A",fontWeight:500}}>{m.green}</td>
+                <td style={{textAlign:"center",color:"#D97706",fontWeight:500}}>{m.amber}</td>
+                <td style={{textAlign:"center",color:"#DC2626",fontWeight:500}}>{m.red}</td>
+                <td style={{textAlign:"center"}}><span style={{fontSize:11,fontWeight:500,padding:"2px 8px",borderRadius:20,background:m.compliance>=90?"#DCFCE7":"#FEF3C7",color:m.compliance>=90?"#15803D":"#A16207"}}>{m.compliance}%</span></td>
+                <td><Icons.chevronRight size={14} color="#9CA3AF" /></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div></Card>
+        <Card><div style={{padding:20}}>
+          <h3 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Status Distribution</h3>
+          <ResponsiveContainer width="100%" height={180}>
+            <PieChart><Pie data={pieData} cx="50%" cy="50%" innerRadius={45} outerRadius={70} paddingAngle={3} dataKey="value">{pieData.map((e,i)=><Cell key={i} fill={e.color}/>)}</Pie><RLegend formatter={v=><span style={{fontSize:11}}>{v}</span>}/></PieChart>
+          </ResponsiveContainer>
+        </div></Card>
+      </div>
+      <div className="grid grid-cols-3 gap-6">
+        <Card className="col-span-2"><div style={{padding:20}}>
+          <h3 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Pillar Breakdown</h3>
+          <ResponsiveContainer width="100%" height={220}>
+            <BarChart data={pillarData} layout="vertical" margin={{left:10}}>
+              <XAxis type="number" tick={{fontSize:11}}/><YAxis type="category" dataKey="name" width={120} tick={{fontSize:11}}/>
+              <Tooltip/><Bar dataKey="green" stackId="a" fill="#16A34A" name="Green"/><Bar dataKey="amber" stackId="a" fill="#D97706" name="Amber"/><Bar dataKey="red" stackId="a" fill="#DC2626" name="Red"/>
+            </BarChart>
+          </ResponsiveContainer>
+        </div></Card>
+        <Card><div style={{padding:20}}>
+          <h3 style={{fontSize:14,fontWeight:600,marginBottom:12}}>Status Changes (48h)</h3>
+          <div className="space-y-3">{changes.map((ch,i)=>(
+            <div key={i} className="flex items-start gap-2">
+              {ch.to==="Red"?<Icons.trendDown size={14} color="#DC2626"/>:ch.to==="Green"?<Icons.trendUp size={14} color="#16A34A"/>:<Icons.minus size={14} color="#D97706"/>
+              <div><div style={{fontSize:12,fontWeight:500,lineHeight:1.3}}>{ch.commitment}</div><div className="flex items-center gap-1" style={{fontSize:11,color:"#6B7280",marginTop:2}}><Badge status={ch.from} small/> → <Badge status={ch.to} small/> <span style={{marginLeft:4}}>{ch.time}</span></div></div>
+            </div>
+          ))}</div>
+        </div></Card>
+      </div>
+      <Card><div style={{padding:20}}>
+        <h3 cch]=useState(""), [fStatus,setFS]=useState("All"), [fPillar,setFP]=useState("All");
+  const filtered = commitments.filter(c=>{
+    if(fStatus!=="All"&&c.status!==fStatus) return false;
+    if(fPillar!=="All"&&c.pillar!==fPillar) return false;
+    if(search&&!c.title.toLowerCase().includes(search.toLowerCase())&&!c.id.toLowerCase().includes(search.toLowerCase())) return false;
+    return true;
+  });
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h1 style={{fontSize:24,fontWeight:700}}>Commitments</h1>
+        {canCreate&&<button onClick={onCreate} className="flex items-center gap-2" style={{padding:"8px 16px",background:"#2563EB",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:"pointer"}}><Icons.plus size={16}/>New Commitment</button>}
+      </div>
+      <div className="flex gap-3">
+        <div style={{flex:1,position:"relative"}}><Icons.search size={16} color="#9CA3AF" style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title or ID..." style={{width:"100%",paddingLeft:36,paddingRight:16,padding:"8px 16px 8px 36px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13}}/></div>
+        <select value={fStatus} onChange={e=>setFS(e.target.value)} style={{border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}><option value="All">All Statuses</option><option>Green</option><option>Amber</option><option>Red</option></select>
+        <select value={fPillar} onChange={e=>setFP(e.target.value)} style={{border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}><option value="All">All Pillars</option>{PILLARS.map(p=><option key={p}>{p}</option>)}</select>
+      </div>
+      <Card><div style={{overflowX:"auto"}}>
+        <table style={{width:"100%",fontSize:13}}>
+          <thead><tr style={{background:"#F9FAFB",borderBottom:"1px solid #E5E7EB"}}>
+            <th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>ID</th>
+            <th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Title</th>
+            <th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Ministry</th>
+            <th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Pillar</th>
+            <th style={{textAlign:"center",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Status</th>
+            <th style={{textAlign:"center",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280",width:130}}>Progress</th>
+            <th style={{textAlign:"right",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Budget</th>
+            <th style={{width:24,padding:"12px 8px"}}></th>
+          </tr></thead>
+          <tbody>{filtered.map(c=>(
+            <tr key={c.id} style={{borderBottom:"1px solid #F3F4F6",cursor:"pointer"}} onClick={()=>onView(c.id)}>
+              <td style={{padding:"12px 16px",fontFamily:"monospace",fontSize:11,color:"#6B7280"}}>{c.id}</td>
+              <td style={{padding:"12px 16px",fontWeight:500,maxWidth:280,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{c.title}</td>
+              <td style={{padding:"12px 16px",color:"#4B5563",fontSize:12}}>{MINISTRIES.find(m=>m.id===c.ministry)?.name.replace("Ministry of ","")}</td>
+              <td style={{padding:"12px 16px"}}><span style={{fontSize:11,padding:"2px 8px",borderRadius:20,background:"#F3F4F6",color:"#374151"}}>{c.pillar}</span></td>
+              <td style={{padding:"12px 16px",textAlign:"center"}}><Badge status={c.status} small/></td>
+              <td style={{padding:"12px 16px"}}><div className="flex items-center gap-2"><ProgressBar value={c.completion} color={STATUS_COLORS[c.status]}/><span style={{fontSize:11,color:"#6B7280",width:28,textAlign:"right"}}>{c.completion}%</span></div></td>
+              <td style={{padding:"12px 16px",textAlign:"right",fontSize:12}}>${c.budget}M</td>
+              <td style={{padding:"12px 8px"}}><Icons.chevronRight size={14} color="#9CA3AF" /></td>
+            </tr>
+          ))}</tbody>
+        </table>
+        <div style={{padding:"12px 16px",fontSize:12,color:"#6B7280",borderTop:"1px solid #E5E7EB"}}>{filtered.length} of {commitments.length} commitments</div>
+      </div></Card>
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// COMMITMENT DETAIL
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const CommitmentDetail = ({commitment:c, onBack, canEdit}) => {
+  const [tab,setTab]=useState("overview");
+  const updates = useMemo(()=>genUpdates(c),[c]);
+  const ministry = MINISTRIES.find(m=>m.id===c.ministry);
+  const reporter = USERS.find(u=>u.id===c.reporter);
+  const trendData = updates.map(u=>({month:u.month.split(" ")[0].substring(0,3),completion:u.completion}));
+  const tabs=["overview","updates","documents","kpis"];
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-3">
+        <button onClick={onBack} style={{padding:6,border:"none",background:"none",cursor:"pointer",borderRadius:8}}><Icons.chevronLeft size={20} color="#4B5563"/></button>
+        <div style={{flex:1}}>
+          <div className="flex items-center gap-2"><span style={{fontSize:12,fontFamily:"monospace",color:"#6B7280"}}>{c.id}</span><Badge status={c.status}/></div>
+          <h1 style={{fontSize:20,fontWeight:700,marginTop:4}}>{c.title}</h1>
+        </div>
+        {canEdit&&<button className="flex items-center gap-2" style={{padding:"6px 12px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13,background:"none",cursor:"pointer"}}><Icons.edit size={14}/>Edit</button>}
+      </div>
+      <div className="flex gap-1" style={{borderBottom:"1px solid #E5E7EB"}}>
+        {tabs.map(t=><button key={t} className={`tab-btn ${tab===t?"active":""}`} onClick={()=>>setTab(t)} style={{textTransform:"capitalize"}}>{t==="kpis"?"KPIs & Outcomes":t}</button>)}
+      </div>
+
+      {tab==="overview"&&(
+        <div className="grid grid-cols-3 gap-6">
+          <div className="col-span-2 space-y-4">
+            <Card><div style={{padding:20}}>
+              <h3 style={{fontSize:14,fontWeight:600,marginBottom:12}}>Description</h3>
+              <p style={{fontSize:13,color:"#374151",lineHeight:1.6}}>{c.description}</p>
+              <div className="grid grid-cols-2 gap-4" style={{marginTop:16,paddingTop:16,borderTop:"1px solid #F3F4F6"}}>
+                <div><span style={{fontSize:11,color:"#6B7280"}}>Source</span><div style={{fontSize:13,fontWeight:500,marginTop:2}}>{c.source}</div></div>
+                <div><span style={{fontSize:11,color:"#6B7280"}}>Pillar</span><div style={{fontSize:13,fontWeight:500,marginTop:2}}>{c.pillar}</div></div>
+                <div><span style={{fontSize:11,color:"#6B7280"}}>Start</span><div style={{fontSize:13,fontWeight:500,marginTop:2}}>{c.startDate}</div></div>
+                <div><span style={{fontSize:11,color:"#6B7280"}}>End</span><div style={{fontSize:13,fontWeight:500,marginTop:2}}>{c.endDate}</div></div>
+              </div>
+            </div></Card>
+            <Card><div style={{padding:20}}>
+              <h3 style={{fontSize:14,fontWeight:600,marginBottom:12}}>6-Cycle Trend</h3>
+              <ResponsiveContainer width="100%" height={200}>
+                <LineChart data={trendData}><XAxis dataKey="month" tick={{fontSize:11}}/><YAxis domain={[0,100]} tick={{fontSize:11}}/><Tooltip/><Line type="monotone" dataKey="completion" stroke="#2563EB" strokeWidth={2} dot={{r:4}} name="Completion %"/></LineChart>
+              </ResponsiveContainer>
+            </div></Card>
+          </div>
+          <div className="space-y-4">
+            <Card><div style={{padding:20,textAlign:"center"}}>
+              <h3 style={{fontSize:14,fontWeight:600,marginBottom:12,textAlign:"left"}}>Progress</h3>
+              <div style={{fontSize:30,fontWeight:700,color:STATUS_COLORS[c.status]}}>{c.completion}%</div>
+              <div style={{fontSize:11,color:"#6B7280",marginBottom:8}}>Complete</div>
+              <ProgressBar value={c.completion} color={STATUS_COLORS[c.status]}/>
+            </div></Card>
+            <Card><div style={{padding:20}} className="space-y-3">
+              <h3 style={{fontSize:14,fontWeight:600}}>Details</h3>
+              <div><span style={{fontSize:11,color:"#6B7280"}}>Ministry</span><div style={{fontSize:13,fontWeight:500}}>{ministry?.name}</div></div>
+              <div><span style={{fontSize:11,color:"#6B7280"}}>Permanent Secretary</span><div style={{fontSize:13,fontWeight:500}}>{ministry?.ps}</div></div>
+              <div><span style={{fontSize:11,color:"#6B7280"}}>Reporter</span><div style={{fontSize:13,fontWeight:500}}>{reporter?.name}</div><div style={{fontSize:11,color:"#6B7280"}}>{reporter?.email}</div></div>
+              <div><span style={{fontSize:11,color:"#6B7280"}}>Budget</span><div style={{fontSize:13,fontWeight:700}}>${c.budget}M TTD</div></div>
+              <div><span style={{fontSize:11,color:"#6B7280"}}>Funding</span><div style={{fontSize:13,fontWeight:500}}>{c.fundingSource}</div></div>
+              <div><span style={{fontSize:11,color:"#6B7280"}}>Budget Utilization</span><div style={{fontSize:13,fontWeight:500}}>{c.budgetUtilization}%</div><ProgressBar value={c.budgetUtilization} color="#6366F1"/></div>
+            </div></Card>
+          </div>
+        </div>
+      )}
+      {tab==="updates"&&<Card><div style={{padding:20}}>
+        <h3 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Update History</h3>
+        <div className="space-y-4">{[...updates].reverse().map((u,i)=>(
+          <div key={i} className="flex gap-4" style={{paddingBottom:16,borderBottom:i<updates.length-1?"1px solid #F3F4F6":"none"}}>
+            <div style={{width:80,flexShrink:0}}><div style={{fontSize:12,fontWeight:500}}>{u.month}</div><div style={{fontSize:11,color:"#6B7280"}}>{u.submittedDate}</div></div>
+            <div style={{flex:1}}><div className="flex items-center gap-3" style={{marginBottom:4}}><Badge status={u.status} small/><span style={{fontSize:11,color:"#6B7280"}}>{u.completion}%</span><span style={{fontSize:11,color:"#6B7280"}}>Budget: {u.budgetUtil}%</span></div><p style={{fontSize:13,color:"#374151"}}>{u.narrative}</p><div style={{fontSize:11,color:"#9CA3AF",marginTop:4}}>Submitted by {USERS.find(usr=>usr.id===u.submittedBy)?.name}</div></div>
+          </div>
+        ))}</div>
+      </div></Card>}
+      {tab==="documents"&&<Card><div style={{padding:20}}>
+        <h3 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Linked Documents</h3>
+        <div className="space-y-2">{c.linkedDocs.map((doc,i)=>(
+          <div key={i} className="flex items-center gap-3" style={{padding:12,border:"1px solid #E5E7EB",borderRadius:8}}>
+            <Icons.file size={20} color="#2563EB"/><div style={{flex:1}}><div style={{fontSize:13,fontWeight:500}}>{doc}</div><div style={{fontSize:11,color:"#6B7280"}}>PDF · Uploaded Sep 2025</div></div><button style={{fontSize:12,color:"#2563EB",border:"none",background:"none",cursor:"pointer"}}>View</button>
+          </div>
+        ))}</div>
+      </div></Card>}
+      {tab==="kpis"&&<div className="space-y-4">
+        <Card><div style={{padding:20}}><h3 style={{fontSize:14,fontWeight:600,marginBottom:8}}>Outcome Target</h3><p style={{fontSize:13,color:"#374151",background:"#EFF6FF",padding:12,borderRadius:8}}>{c.outcome}</p></div></Card>
+        <Card><div style={{padding:20}}><h3 style={{fontSize:14,fontWeight:600,marginBottom:8}}>Output Milestones</h3><p style={{fontSize:13,color:"#374151",background:"#F0FDF4",padding:12,borderRadius:8}}>{c.outputs}</p></div></Card>
+        <Card><div style={{padding:20}}><h3 style={{fontSize:14,fontWeight:600,marginBottom:8}}>Key Performance Indicators</h3><p style={{fontSize:13,color:"#374151",background:"#FAF5FF",padding:12,borderRadius:8}}>{c.kpis}</p></div></Card>
+      </div>}
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// REPORTING MODULE
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const Reporting = ({commitments, currentUser}) => {
+  const [submitting,setSubmitting]=useState(null), [submitted,setSubmitted]=useState({}),
+    [form,setForm]=useState({status:"Green",completion:50,narrative:"",budgetUtil:50});
+  const my = commitments.filter(c=>c.reporter===currentUser.id);
+  const handleSubmit=(id)=>{setSubmitted(p=>({...p,[id]:{...form}}));setSubmitting(null);setForm({status:"Green",completion:50,narrative:"",budgetUtil:50});};
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div><h1 style={{fontSize:24,fontWeight:700}}>Monthly Reporting</h1><p style={{fontSize:13,color:"#6B7280",marginTop:4}}>March 2026 · Window: Mar 1–14 · <span style={{color:"#DC2626",fontWeight:500}}>Day 18 (Overdue)</span></p></div>
+        <div className="flex items-center gap-2" style={{padding:"6px 12px",background:"#FEF2F2",border:"1px solid #FECACA",borderRadius:20,fontSize:12,fontWeight:500,color:"#B91C1C"}}><Icons.bell size={14}/>Escalation triggered</div>
+      </div>
+      <div className="grid grid-cols-3 gap-4">
+        <KPICard label="Assigned" value={my.length} icon={Icons.clipboard}/>
+        <KPICard label="Submitted" value={Object.keys(submitted).length} color="#16A34A" icon={Icons.check}/>
+        <KPICard label="Pending" value={my.length-Object.keys(submitted).length} color="#DC2626" icon={Icons.alert}/>
+      </div>
+      <div className="space-y-3">{my.map(c=>(
+        <Card key={c.id}><div className="flex items-center justify-between" style={{padding:16}}>
+          <div className="flex items-center gap-3" style={{flex:1}}>
+            <Badge status={c.status}/><div><div style={{fontSize:13,fontWeight:500}}>{c.title}</div><div style={{fontSize:11,color:"#6B7280"}}>{c.id} · {c.pillar} · {c.completion}%</div></div>
+          </div>
+          {submitted[c.id]?<span className="flex items-center gap-1" style={{fontSize:12,fontWeight:500,color:"#16A34A",background:"#F0FDF4",padding:"6px 12px",borderRadius:20}}><Icons.check size={14}/>Submitted</span>
+          :<button onClick={()=>setSubmitting(c.id)} style={{padding:"8px 16px",background:"#2563EB",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:"pointer"}}>Submit Update</button>}
+        </div></Card>
+      ))}</div>
+      <Modal open={!!submitting} onClose={()=>setSubmitting(null)} title={`Submit Update — ${COMMITMENTS.find(c=>c.id===submitting)?.title||""}`}>
+        <div className="space-y-5">
+          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Status (RAG)</label>
+            <div className="flex gap-2">{["Green","Amber","Red"].map(s=>(
+              <button key={s} onClick={()=>setForm(f=>({...f,status:s}))} style={{flex:1,padding:"10px",borderRadius:8,fontSize:13,fontWeight:500,border:form.status===s?"2px solid #111827":"2px solid #E5E7EB",background:form.status===s?STATUS_BG[s]:"#FFF",color:STATUS_COLORS[s],cursor:"pointer"}}>{s}</button>
+            ))}</div></div>
+          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Completion %: <span style={{color:"#2563EB",fontWeight:700}}>{form.completion}%</span></label><input type="range" min="0" max="100" value={form.completion} onChange={e=>setForm(f=>({...f,completion:+e.target.value}))}/</div>
+          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Narrative Update <span style={{color:"#9CA3AF"}}>(50-500 chars)</span></label><textarea value={form.narrative} onChange={e=>setForm(f=>({...f,narrative:e.target.value}))} rows={4} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13,resize:"vertical"}} placeholder="Describe progress, blockers, and key activities..."/><div style={{fontSize:11,color:"#9CA3AF",marginTop:2}}>{form.narrative.length}/500</div></div>
+          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Budget Utilization: <span style={{color:"#2563EB",fontWeight:700}}>{form.budgetUtil}%</span></label><input type="range" min="0" max="100" value={form.budgetUtil} onChange={e=>setForm(f=>({...f,budgetUtil:+e.target.value}))}/</div>
+          <div className="flex gap-3" style={{paddingTop:8}}>
+            <button onClick={()=>setSubmitting(null)} style={{flex:1,padding:"10px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13,fontWeight:500,background:"#FFF",cursor:"pointer"}}>Cancel</button>
+            <button onClick={()=>handleSubmit(submitting)} style={{flex:1,padding:"10px",background:form.narrative.length>=50?"#2563EB":"#93C5FD",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:form.narrative.length>=50?"pointer":"not-allowed"}} disabled={form.narrative.length<50}>Submit Update</button>
+          </div>
+        </div>
+      </Modal>
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// DOCUMENT UPLOAD
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const DocUpload = () => {
+  const [uploading,setUploading]=useState(false), [extracted,setExtracted]=useState(null);
+  const demo=()=>{setUploading(true);setTimeout(()=>{setUploading(false);setExtracted({title:"Upgrade Piarco International Airport Terminal 2",ministry:"MOWT",budget:"$1,200M TTD",startDate:"2026-07-01",endDate:"2029-12-31",fundingSource:"PSIP + IDB Loan",confidence:87});},2000);};
+
+  return (
+    <div className="space-y-6">
+      <div><h1 style={{fontSize:24,fontWeight:700}}>Document Upload & AI Extraction</h1><p style={{fontSize:13,color:"#6B7280",marginTop:4}}>Upload Cabinet Notes, PSIP excerpts, or approval documents.</p></div>
+      <Card><div style={{padding:32}}>
+        <div onClick={demo} style={{border:"2px dashed #D1D5DB",borderRadius:12,padding:48,textAlign:"center",cursor:"pointer"}}>
+          {uploading?<div><div className="spinner"></div><div style={{fontSize:13,fontWeight:500,marginTop:12}}>Extracting commitment data with AI...</div><div style={{fontSize:12,color:"#6B7280",marginTop:4}}>Analyzing document structure</div></div>
+          :<div><Icons.upload size={48} color="#9CA3AF" style={{margin:"0 auto 16px"}}/><div style={{fontSize:13,fontWeight:500}}>Drag & drop your document here, or click to browse</div><div style={{fontSize:12,color:"#6B7280",marginTop:8}}>PDF, DOCX up to 10 MB · Click to try demo extraction</div></div>}
+        </div>
+      </Card>
+      {extracted&&<Card><div style={{padding:20}}>
+        <div className="flex items-center justify-between" style={{marginBottom:16}}>
+          <h3 className="flex items-center gap-2" style={{fontSize:14,fontWeight:600}}><Icons.check size={16} color="#16A34A"/>AI Extracted Fields <span style={{fontSize:11,fontWeight:400,color:"#6B7280",background:"#F0FDF4",padding:"2px 8px",borderRadius:20}}>{extracted.confidence}% confidence</span></h3>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          {Object.entries(extracted).filter(([k])=>k!=="confidence").map(([k,v])=>(
+            <div key={k}><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4,textTransform:"capitalize"}}>{k.replace(/([A-Z])/g,' $1').trim()}</label><input defaultValue={v} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}/></div>
+          ))}
+        </div>
+        <div className="flex gap-3" style={{marginTop:20}}>
+          <button onClick={()=>setExtracted(null)} style={{flex:1,padding:"10px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13,fontWeight:500,background:"#FFF",cursor:"pointer"}}>Cancel</button>
+          <button onClick={()=>setExtracted(null)} style={{flex:1,padding:"10px",background:"#2563EB",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:"pointer"}}>Create Commitment</button>
+        </div>
+      </div></Card>}
+      <Card><div style={{padding:20}}>
+        <h3 style={{fontSize:14,fontWeight:600,marginBottom:12}}>Recent Uploads</h3>
+        {["Cabinet Note CN-2025-087 — Build 10 Primary Schools","PSIP Extract FY2025-26 — Education Allocation","Cabinet Note CN-2025-091 — Maternal Healthcare"].map((d,i)=>(
+          <div key={i} className="flex items-center gap-3" style={{padding:"10px 0",borderBottom:i<2?"1px solid #F3F4F6":"none"}}><Icons.file size={16} color="#2563EB"/><span style={{fontSize:13,flex:1}}>{d}</span><span style={{fontSize:11,color:"#9CA3AF"}}>Mar {10+i}, 2026</span></div>
+        ))}
+      </div></Card>
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// COMPLIANCE
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const Compliance = ({commitments}) => {
+  const mc = MINISTRIES.map(m=>{const t=commitments.filter(c=>c.ministry===m.id).length;const s=Math.floor(t*(m.id==="MONS"?0.6:m.id==="MOH"?0.8:1));return{...m,total:t,submitted:s,rate:t?Math.round(s/t*100):0};}).filter(m=>m.total>0);
+  return (
+    <div className="space-y-6">
+      <div><h1 style={{fontSize:24,fontWeight:700}}>Reporting Compliance</h1><p style={{fontSize:13,color:"#6B7280",marginTop:4}}>March 2026 · Day 18 (overdue since Day 15)</p></div>
+      <div className="grid grid-cols-4 gap-4">
+        <KPICard label="Overall Compliance" value="88%" color="#2563EB"/><KPICard label="Fully Compliant" value="5" sub="ministries" color="#16A34A"/><KPICard label="Partially Compliant" value="2" sub="ministries" color="#D97706"/><KPICard label="Non-Compliant" value="1" sub="ministry" color="#DC2626"/>
+      </div>
+      <Card><div style={{padding:20}}>
+        <table style={{width:"100%",fontSize:13}}>
+          <thead><tr style={{borderBottom:"1px solid #E5E7EB"}}>
+            <th style={{textAlign:"left",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Ministry</th>
+            <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Commitments</th>
+            <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Submitted</th>
+            <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Pending</th>
+            <th style={{padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280",width:180}}>Rate</th>
+            <th style={{textAlign:"center",padding:"8px 0",fontSize:11,fontWeight:500,color:"#6B7280"}}>Status</th>
+          </tr></thead>
+          <tbody>{mc.map(m=>(
+            <tr key={m.id} style={{borderBottom:"1px solid #F3F4F6"}}>
+              <td style={{padding:"12px 0",fontWeight:500}}>{m.name}</td>
+              <td style={{textAlign:"center"}}>{m.total}</td>
+              <td style={{textAlign:"center",color:"#16A34A",fontWeight:500}}>{m.submitted}</td>
+              <td style={{textAlign:"center",color:"#DC2626",fontWeight:500}}>{m.total-m.submitted}</td>
+              <td style={{padding:"12px 0"}}><div className="flex items-center gap-2"><ProgressBar value={m.rate} color={m.rate>=90?"#16A34A":m.rate>=70?"#D97706":"#DC2626"}/><span style={{fontSize:11,width:28,textAlign:"right"}}>{m.rate}%</span></div></td>
+              <td style={{textAlign:"center"}}><span style={{fontSize:11,fontWeight:500,padding:"2px 8px",borderRadius:20,background:m.rate===100?"#DCFCE7":m.rate>=70?"#FEF3C7":"#FEE2E2",color:m.rate===100?"#15803D":m.rate>=70?"#A16207":"#B91C1C"}}>{m.rate===100?"Compliant":m.rate>=70?"Partial":"Escalated"}</span></td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div></Card>
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// CREATE COMMITMENT
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const CreateCommitment = ({onBack}) => {
+  const [saved,setSaved]=useState(false);
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-3"><button onClick={onBack} style={{padding:6,border:"none",background:"none",cursor:"pointer"}}><Icons.chevronLeft size={20} color="#4B5563"/></button><h1 style={{fontSize:24,fontWeight:700}}>New Commitment</h1></div>
+      {saved?<Card><div style={{padding:32,textAlign:"center"}}><Icons.check size={64} color="#16A34A" style={{margin:"0 auto 16px"}}/><h2 style={{fontSize:18,fontWeight:600}}>Commitment Created</h2><p style={{fontSize:13,color:"#6B7280",marginTop:8}}>COM-2026-026 is pending PMO Director approval.</p><button onClick={onBack} style={{marginTop:16,padding:"8px 24px",background:"#2563EB",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:"pointer"}}>Back to List</button></div></Card>
+      :<Card><div style={{padding:24}} className="space-y-5">
+        <div className="grid grid-cols-2 gap-4">
+          <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Ministry *</label><select style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}>{MINISTRIES.map(m=><option key={m.id}>{m.name}</option>)}</select></div>
+          <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Pillar *</label><select style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}>{PILLARS.map(p=><option key={p}>{p}</option>)}</select></div>
+        </div>
+        <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Title *</label><input style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}} placeholder="e.g., Build 10 New Primary Schools"/></div>
+        <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Description</label><textarea rows={3} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13,resize:"vertical"}} placeholder="Detailed description..."/></div>
+        <div className="grid grid-cols-3 gap-4">
+          <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Budget ($M) *</label><input type="number" style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}} placeholder="450"/></div>
+          <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Start Date *</label><input type="date" style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}/></div>
+          <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>End Date *</label><input type="date" style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}/></div>
+        </div>
+        <div style={{paddingTop:8,borderTop:"1px solid #E5E7EB"}}><h3 style={{fontSize:14,fontWeight:600,marginBottom:12}}>Outcome-Output-KPI Framework</h3></div>
+        <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Outcome Target *</label><textarea rows={2} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13,resize:"vertical"}} placeholder="e.g., Literacy rate improves from 70% to 80% within 5 years"/><div style={{fontSize:11,color:"#9CA3AF",marginTop:2}}>What societal change are we trying to achieve?</div></div>
+        <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>Output Milestones *</label><textarea rows={2} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13,resize:"vertical"}} placeholder="e.g., 10 schools built and staffed"/></div>
+        <div><label style={{display:"block",fontSize:11,fontWeight:500,color:"#6B7280",marginBottom:4}}>KPI Definitions *</label><textarea rows={2} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13,resize:"vertical"}} placeholder="e.g., 15,000 students enrolled; ratio drops from 25:1 to 20:1"/></div>
+        <div className="flex gap-3" style={{paddingTop:16}}>
+          <button onClick={onBack} style={{flex:1,padding:"10px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13,fontWeight:500,background:"#FFF",cursor:"pointer"}}>Save as Draft</button>
+          <button onClick={()=>setSaved(true)} style={{flex:1,padding:"10px",background:"#2563EB",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:"pointer"}}>Submit for Approval</button>
+        </div>
+      </div></Card>}
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// MAIN APP
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+function App() {
+  const [currentUser,setCurrentUser]=useState(USERS[0]);
+  const [page,setPage]=useState("dashboard");
+  const [selectedCommitment,setSelectedCommitment]=useState(null);
+  const [drillMinistry,setDrillMinistry]=useState(null);
+  const [collapsed,setCollapsed]=useState(false);
+
+  const role=currentUser.role;
+  const isPMO=role==="PMO Admin", isReporter=role==="Ministry Reporter", isExecPM=role==="Executive (PM)";
+  const canSeeAll=isPMO||isExecPM;
+
+  const visible = useMemo(()=>{
+    if(canSeeAll) return COMMITMENTS;
+    if(isReporter) return COMMITMENTS.filter(c=>c.reporter===currentUser.id);
+    return COMMITMENTS.filter(c=>c.ministry===currentUser.ministry);
+  },[currentUser]);
+
+  const navItems = useMemo(()=>{
+    const items=[];
+    items.push({id:"dashboard",label:isPMO||isExecPM?"Dashboard":"Ministry Dashboard",icon:Icons.dashboard});
+    items.push({id:"commitments",label:"Commitments",icon:Icons.clipboard});
+    if(isReporter) items.push({id:"reporting",label:"Monthly Reporting",icon:Icons.calendar});
+    if(isPMO) items.push({id:"compliance",label:"Compliance",icon:Icons.shield});
+    if(isPMO) items.push({id:"upload",label:"Upload & Extract",icon:Icons.upload});
+    if(isPMO) items.push({id:"users",label:"User Management",icon:Icons.users});
+    return items;
+  },[role]);
+
+  const viewCommitment=(id)=>{setSelectedCommitment(id);setPage("detail");};
+  const drillDown=(mId)=>{setDrillMinistry(mId);setPage("drilldown");};
+
+  const renderPage=()=>{
+    if(page==="detail"){const c=COMMITMENTS.find(c=>c.id===selectedCommitment);if(c) return <CommitmentDetail commitment={c} onBack={()=>setPage(drillMinistry?"drilldown":"commitments")} canEdit={isPMO}/>;}
+    if(page==="drilldown"){const mc=visible.filter(c=>c.ministry===drillMinistry);const m=MINISTRIES.find(m=>m.id===drillMinistry);
+      return <div className="space-y-4">
+        <div className="flex items-center gap-3"><button onClick={()=>{setPage("dashboard");setDrillMinistry(null);}} style={{padding:6,border:"none",background:"none",cursor:"pointer"}}><Icons.chevronLeft size={20} color="#4B5563"/></button><div><h1 style={{fontSize:24,fontWeight:700}}>{m?.name}</h1><p style={{fontSize:13,color:"#6B7280"}}>PS: {m?.ps} · {mc.length} commitments</p></div></div>
+        <div className="grid grid-cols-4 gap-4"><KPICard label="Total" value={mc.length}/><KPICard label="Green" value={mc.filter(c=>c.status==="Green").length} color="#16A34A"/><KPICard label="Amber" value={mc.filter(c=>c.status==="Amber").length} color="#D97706"/><KPICard label="Red" value={mc.filter(c=>c.status==="Red").length} color="#DC2626"/></div>
+        <CommitmentList commitments={mc} onView={viewCommitment}/>
+      </div>;
+    }
+    if(page==="create") return <CreateCommitment onBack={()=>setPage("commitments")}/>
+    if(page==="dashboard") return <Dashboard commitments={visible} onDrillDown={drillDown} onViewCommitment={viewCommitment}/>
+    if(page==="commitments") return <CommitmentList commitments={visible} onView={viewCommitment} canCreate={isPMO} onCreate={()=>setPage("create")}/>
+    if(page==="reporting") return <Reporting commitments={COMMITMENTS} currentUser={currentUser}/>
+    if(page==="compliance") return <Compliance commitments={COMMITMENTS}/>
+    if(page==="upload") return <DocUpload/>
+    if(page==="users") return <div className="space-y-4"><h1 style={{fontSize:24,fontWeight:700}}>User Management</h1><Card><div style={{overflowX:"auto"}}><table style={{width:"100%",fontSize:13}}><thead><tr style={{background:"#F9FAFB",borderBottom:"1px solid #E5E7EB"}}><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Name</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Role</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Ministry</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Email</th></tr></thead><tbody>{USERS.map(u=><tr key={u.id} style={{borderBottom:"1px solid #F3F4F6"}}><td style={{padding:"10px 16px",fontWeight:500}}>{u.name}</td><td style={{padding:"10px 16px"}}><span style={{fontSize:11,padding:"2px 8px",borderRadius:20,background:u.role==="PMO Admin"?"#DBEAFE":u.role.includes("Executive")?"#F3E8FF":u.role==="Ministry Admin"?"#DCFCE7":"#F3F4F6",color:u.role==="PMO Admin"?"#1D4ED8":u.role.includes("Executive")?"#7C3AED":u.role==="Ministry Admin"?"#15803D":"#374151"}}>{u.role}</span></td><td style={{padding:"10px 16px",color:"#4B5563",fontSize:12}}>{u.ministry?MINISTRIES.find(m=>m.id===u.ministry)?.name:"All Ministries"}</td><td style={{padding:"10px 16px",color:"#6B7280",fontSize:12}}>{u.email}</td></tr>)}</tbody></table></div></Card></div>
+    return <Dashboard commitments={visible} onDrillDown={drillDown} onViewCommitment={viewCommitment}/>
+  };
+
+  return (
+    <div className="flex" style={{height:"100vh",background:"#F9FAFB"}}>
+      <div className="sidebar" style={{width:collapsed?64:256}}>
+        <div className="flex items-center gap-3" style={{padding:16,borderBottom:"1px solid #E5E7EB"}}>
+          <button onClick={()=>setCollapsed(!collapsed)} style={{padding:4,border:"none",background:"none",cursor:"pointer"}}><Icons.menu size={20} color="#4B5563"/></button>
+          {!collapsed&&<div><div style={{fontSize:18,fontWeight:700,color:"#1D4ED8"}}>ExecTrack</div><div style={{fontSize:11,color:"#6B7280"}}>Republic of Trinidad & Tobago</div></div>}
+        </div>
+        <nav style={{flex:1,padding:8}} className="space-y-1">
+          {navItems.map(item=>(
+            <button key={item.id} className={`sidebar-nav-btn ${page===item.id||(item.id==="dashboard"&&page==="drilldown")?"active":""}`} onClick={()=>{setPage(item.id);setDrillMinistry(null);setSelectedCommitment(null);}}
+              ><item.icon size={20}/>{!collapsed&&item.label}
+            </button>
+          ))}
+        </nav>
+        <div style={{borderTop:"1px solid #E5E7EB",padding:collapsed?8:16}}>
+          {!collapsed&&<div style={{fontSize:11,fontWeight:500,color:"#6B7280",textTransform:"uppercase",letterSpacing:"0.05em",marginBottom:8}}>Switch Persona</div>}
+          {!collapsed?<select value={currentUser.id} onChange={e=>{const u=USERS.find(u=>u.id===e.target.value);if(u){setCurrentUser(u);setPage("dashboard");setSelectedCommitment(null);setDrillMinistry(null);}}} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"6px 8px",fontSize:11}}>
+            {USERS.map(u=><option key={u.id} value={u.id}>{u.name} ({u.role})</option>)}
+          </select>:<button style={{padding:8,border:"none",background:"none",cursor:"pointer",width:"100%"}}><Icons.user size={20} color="#4B5563"/></button>}
+          {!collapsed&&<div style={{marginTop:12,padding:10,background:"#EFF6FF",borderRadius:8}}>
+            <div style={{fontSize:12,fontWeight:500,color:"#1E40AF"}}>{currentUser.name}</div>
+            <div style={{fontSize:11,color:"#2563EB"}}>{currentUser.role}</div>
+            {currentUser.ministry&&<div style={{fontSize:11,color:"#3B82F6"}}>{MINISTRIES.find(m=>m.id===currentUser.ministry)?.name}</div>}
+          </div>}
+        </div>
+      </div>
+      <div style={{flex:1,overflowY:"auto"}}><div style={{maxWidth:"80rem",margin:"0 auto",padding:24}}>{renderPage()}</div></div>
+    </div>
+  );
+}
+
+ReactDOM.render(<App/>, document.getElementById("root"));
+</script>
+</body>
+</html>
+lassName="flex items-center gap-2" style={{fontSize:14,fontWeight:600,marginBottom:12}}><Icons.alert size={16} color="#DC2626"/>At-Risk Commitments ({red} Red)</h3>
+        <div className="grid grid-cols-2 gap-3">{commitments.filter(c=>c.status==="Red").map(c=>(
+          <div key={c.id} className="flex items-center gap-3" style={{padding:12,background:"#FEF2F2",borderRadius:8,cursor:"pointer"}} onClick={()=>onViewCommitment(c.id)}>
+            <div style={{flex:1}}><div style={{fontSize:13,fontWeight:500}}>{c.title}</div><div style={{fontSize:11,color:"#6B7280"}}>{MINISTRIES.find(m=>m.id===c.ministry)?.name} · {c.completion}%</div></div>
+            <Badge status="Red" small/><Icons.chevronRight size={14} color="#9CA3AF"/>
+          </div>
+        ))}</div>
+      </Card></div>
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// COMMITMENT LIST
+// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+const CommitmentList = ({commitments, onView, canCreate, onCreate}) => {
+  const [search,setSear

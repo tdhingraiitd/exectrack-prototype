@@ -7,7 +7,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
-<script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.344.0/umd/lucide.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -152,11 +151,10 @@
 <div id="root"></div>
 <script type="text/babel">
 const { useState, useMemo, useCallback, useEffect } = React;
-const { BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend: RLegend } = Recharts;
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // SVG Icon Components
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 const Icon = ({d, size=16, color="currentColor", className=""}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} style={{flexShrink:0}}><path d={d}/></svg>
 );
@@ -187,9 +185,9 @@ const Icons = {
   barChart: (p) => <Icon {...p} d="M12 20V10 M18 20V4 M6 20v-4" />,
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // SEED DATA
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 const MINISTRIES = [
   { id: "MOE", name: "Ministry of Education", ps: "Dr. Sandra Williams", color: "#2563EB" },
   { id: "MOH", name: "Ministry of Health", ps: "Mr. Kester Doyle", color: "#DC2626" },
@@ -218,7 +216,7 @@ const USERS = [
   { id:"u12", name:"Marcus Thompson", role:"Ministry Reporter", ministry:"MONS", email:"m.thompson@mons.gov.tt" },
 ];
 
-const gId = (i) => `COM-2026-${String(i).padStart(3,"0")}`;
+const gId = (i) => `COM-2026-${String(i).padStart(3,"0`)}`;
 
 const COMMITMENTS = [
   { id:gId(1), title:"Build 10 New Primary Schools in Underserved Communities", ministry:"MOE", pillar:"Education", status:"Green", completion:65, budget:450, budgetUtilization:58, fundingSource:"PSIP", startDate:"2025-09-01", endDate:"2027-06-30", outcome:"Literacy rate improves from 70% to 80% within 5 years", outputs:"10 new primary schools constructed and staffed", kpis:"15,000 additional students enrolled; student-teacher ratio drops from 25:1 to 20:1", reporter:"u3", description:"Construction of 10 new primary schools targeting underserved communities in rural Trinidad and Tobago, including Mayaro, Sangre Grande, Siparia, and Toco regions.", linkedDocs:["Cabinet Note CN-2025-087","PSIP Extract FY2025-26"], source:"Cabinet Decision" },
@@ -263,9 +261,9 @@ const genUpdates = (c) => {
 const STATUS_COLORS = {Green:"#16A34A",Amber:"#D97706",Red:"#DC2626"};
 const STATUS_BG = {Green:"#DCFCE7",Amber:"#FEF3C7",Red:"#FEE2E2"};
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // COMPONENTS
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 const Badge = ({status, small}) => (
   <span className="badge" style={{backgroundColor:STATUS_BG[status],color:STATUS_COLORS[status],fontSize:small?11:12,padding:small?"1px 8px":"2px 10px"}}>
@@ -307,9 +305,9 @@ const Modal = ({open, onClose, title, children}) => {
   );
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // EXECUTIVE DASHBOARD
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 const Dashboard = ({commitments, onDrillDown, onViewCommitment}) => {
   const total=commitments.length, green=commitments.filter(c=>c.status==="Green").length,
@@ -376,33 +374,73 @@ const Dashboard = ({commitments, onDrillDown, onViewCommitment}) => {
         </div></Card>
         <Card><div style={{padding:20}}>
           <h3 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Status Distribution</h3>
-          <ResponsiveContainer width="100%" height={180}>
-            <PieChart><Pie data={pieData} cx="50%" cy="50%" innerRadius={45} outerRadius={70} paddingAngle={3} dataKey="value">{pieData.map((e,i)=><Cell key={i} fill={e.color}/>)}</Pie><RLegend formatter={v=><span style={{fontSize:11}}>{v}</span>}/></PieChart>
-          </ResponsiveContainer>
+          <div style={{display:'flex', flexDirection:'column', gap:12}}>
+            {pieData.map((item, i) => {
+              const total = pieData.reduce((s, x) => s + x.value, 0);
+              const pct = (item.value / total * 100).toFixed(1);
+              return (
+                <div key={i} style={{display:'flex', alignItems:'center', gap:10}}>
+                  <div style={{fontSize:12, fontWeight:500, minWidth:60}}>{item.name}</div>
+                  <div style={{flex:1, height:20, background:'#E5E7EB', borderRadius:4, overflow:'hidden'}}>
+                    <div style={{height:'100%', width:`${pct}%`, background:item.color, transition:'width 0.3s'}}/>
+                  </div>
+                  <div style={{fontSize:12, fontWeight:500, minWidth:40, textAlign:'right'}}>{item.value}</div>
+                </div>
+              );
+            })}
+          </div>
         </div></Card>
       </div>
       <div className="grid grid-cols-3 gap-6">
         <Card className="col-span-2"><div style={{padding:20}}>
           <h3 style={{fontSize:14,fontWeight:600,marginBottom:16}}>Pillar Breakdown</h3>
-          <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={pillarData} layout="vertical" margin={{left:10}}>
-              <XAxis type="number" tick={{fontSize:11}}/><YAxis type="category" dataKey="name" width={120} tick={{fontSize:11}}/>
-              <Tooltip/><Bar dataKey="green" stackId="a" fill="#16A34A" name="Green"/><Bar dataKey="amber" stackId="a" fill="#D97706" name="Amber"/><Bar dataKey="red" stackId="a" fill="#DC2626" name="Red"/>
-            </BarChart>
-          </ResponsiveContainer>
+          <div style={{display:'flex', flexDirection:'column', gap:16}}>
+            {pillarData.map((item, i) => {
+              const total = item.green + item.amber + item.red;
+              const gPct = (item.green / total * 100).toFixed(1);
+              const aPct = (item.amber / total * 100).toFixed(1);
+              return (
+                <div key={i}>
+                  <div style={{fontSize:12, fontWeight:500, marginBottom:6}}>{item.name}</div>
+                  <div style={{display:'flex', height:28, background:'#E5E7EB', borderRadius:4, overflow:'hidden', width:'100%'}}>
+                    <div style={{width:`${gPct}%`, background:'#16A34A', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:'white', fontWeight:500, minWidth:30}} title={`Green: ${item.green}`}>{item.green > 0 ? item.green : ''}</div>
+                    <div style={{width:`${aPct}%`, background:'#D97706', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:'white', fontWeight:500, minWidth:30}} title={`Amber: ${item.amber}`}>{item.amber > 0 ? item.amber : ''}</div>
+                    <div style={{flex:1, background:'#DC2626', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:'white', fontWeight:500}} title={`Red: ${item.red}`}>{item.red > 0 ? item.red : ''}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div></Card>
         <Card><div style={{padding:20}}>
           <h3 style={{fontSize:14,fontWeight:600,marginBottom:12}}>Status Changes (48h)</h3>
           <div className="space-y-3">{changes.map((ch,i)=>(
             <div key={i} className="flex items-start gap-2">
-              {ch.to==="Red"?<Icons.trendDown size={14} color="#DC2626"/>:ch.to==="Green"?<Icons.trendUp size={14} color="#16A34A"/>:<Icons.minus size={14} color="#D97706"/>
+              {ch.to==="Red"?<Icons.trendDown size={14} color="#DC2626"/>:ch.to==="Green"?<Icons.trendUp size={14} color="#16A34A"/>:<Icons.minus size={14} color="#D97706"/>}
               <div><div style={{fontSize:12,fontWeight:500,lineHeight:1.3}}>{ch.commitment}</div><div className="flex items-center gap-1" style={{fontSize:11,color:"#6B7280",marginTop:2}}><Badge status={ch.from} small/> → <Badge status={ch.to} small/> <span style={{marginLeft:4}}>{ch.time}</span></div></div>
             </div>
           ))}</div>
         </div></Card>
       </div>
       <Card><div style={{padding:20}}>
-        <h3 cch]=useState(""), [fStatus,setFS]=useState("All"), [fPillar,setFP]=useState("All");
+        <h3 className="flex items-center gap-2" style={{fontSize:14,fontWeight:600,marginBottom:12}}><Icons.alert size={16} color="#DC2626"/>At-Risk Commitments ({red} Red)</h3>
+        <div className="grid grid-cols-2 gap-3">{commitments.filter(c=>c.status==="Red").map(c=>(
+          <div key={c.id} className="flex items-center gap-3" style={{padding:12,background:"#FEF2F2",borderRadius:8,cursor:"pointer"}} onClick={()=>onViewCommitment(c.id)}>
+            <div style={{flex:1}}><div style={{fontSize:13,fontWeight:500}}>{c.title}</div><div style={{fontSize:11,color:"#6B7280"}}>{MINISTRIES.find(m=>m.id===c.ministry)?.name} · {c.completion}%</div></div>
+            <Badge status="Red" small/><Icons.chevronRight size={14} color="#9CA3AF"/>
+          </div>
+        ))}</div>
+      </div></Card>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════
+// COMMITMENT LIST
+// ═══════════════════════════════════════════════
+
+const CommitmentList = ({commitments, onView, canCreate, onCreate}) => {
+  const [search,setSearch]=useState(""), [fStatus,setFS]=useState("All"), [fPillar,setFP]=useState("All");
   const filtered = commitments.filter(c=>{
     if(fStatus!=="All"&&c.status!==fStatus) return false;
     if(fPillar!=="All"&&c.pillar!==fPillar) return false;
@@ -416,7 +454,7 @@ const Dashboard = ({commitments, onDrillDown, onViewCommitment}) => {
         {canCreate&&<button onClick={onCreate} className="flex items-center gap-2" style={{padding:"8px 16px",background:"#2563EB",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:"pointer"}}><Icons.plus size={16}/>New Commitment</button>}
       </div>
       <div className="flex gap-3">
-        <div style={{flex:1,position:"relative"}}><Icons.search size={16} color="#9CA3AF" style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title or ID..." style={{width:"100%",paddingLeft:36,paddingRight:16,padding:"8px 16px 8px 36px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13}}/></div>
+        <div style={{flex:1,position:"relative"}}><Icons.search size={16} color="#9CA3AF" style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}} /><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title or ID..." style={{width:"100%",paddingLeft:36,paddingRight:16,padding:"8px 16px 8px 36px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13}}/></div>
         <select value={fStatus} onChange={e=>setFS(e.target.value)} style={{border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}><option value="All">All Statuses</option><option>Green</option><option>Amber</option><option>Red</option></select>
         <select value={fPillar} onChange={e=>setFP(e.target.value)} style={{border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13}}><option value="All">All Pillars</option>{PILLARS.map(p=><option key={p}>{p}</option>)}</select>
       </div>
@@ -441,7 +479,7 @@ const Dashboard = ({commitments, onDrillDown, onViewCommitment}) => {
               <td style={{padding:"12px 16px",textAlign:"center"}}><Badge status={c.status} small/></td>
               <td style={{padding:"12px 16px"}}><div className="flex items-center gap-2"><ProgressBar value={c.completion} color={STATUS_COLORS[c.status]}/><span style={{fontSize:11,color:"#6B7280",width:28,textAlign:"right"}}>{c.completion}%</span></div></td>
               <td style={{padding:"12px 16px",textAlign:"right",fontSize:12}}>${c.budget}M</td>
-              <td style={{padding:"12px 8px"}}><Icons.chevronRight size={14} color="#9CA3AF" /></td>
+              <td style={{padding:"12px 8px"}}><Icons.chevronRight size={14} color="#9CA3AF"/></td>
             </tr>
           ))}</tbody>
         </table>
@@ -451,9 +489,9 @@ const Dashboard = ({commitments, onDrillDown, onViewCommitment}) => {
   );
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // COMMITMENT DETAIL
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 const CommitmentDetail = ({commitment:c, onBack, canEdit}) => {
   const [tab,setTab]=useState("overview");
@@ -474,7 +512,7 @@ const CommitmentDetail = ({commitment:c, onBack, canEdit}) => {
         {canEdit&&<button className="flex items-center gap-2" style={{padding:"6px 12px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13,background:"none",cursor:"pointer"}}><Icons.edit size={14}/>Edit</button>}
       </div>
       <div className="flex gap-1" style={{borderBottom:"1px solid #E5E7EB"}}>
-        {tabs.map(t=><button key={t} className={`tab-btn ${tab===t?"active":""}`} onClick={()=>>setTab(t)} style={{textTransform:"capitalize"}}>{t==="kpis"?"KPIs & Outcomes":t}</button>)}
+        {tabs.map(t=><button key={t} className={`tab-btn ${tab===t?"active":""}`} onClick={()=>setTab(t)} style={{textTransform:"capitalize"}}>{t==="kpis"?"KPIs & Outcomes":t}</button>)}
       </div>
 
       {tab==="overview"&&(
@@ -492,9 +530,15 @@ const CommitmentDetail = ({commitment:c, onBack, canEdit}) => {
             </div></Card>
             <Card><div style={{padding:20}}>
               <h3 style={{fontSize:14,fontWeight:600,marginBottom:12}}>6-Cycle Trend</h3>
-              <ResponsiveContainer width="100%" height={200}>
-                <LineChart data={trendData}><XAxis dataKey="month" tick={{fontSize:11}}/><YAxis domain={[0,100]} tick={{fontSize:11}}/><Tooltip/><Line type="monotone" dataKey="completion" stroke="#2563EB" strokeWidth={2} dot={{r:4}} name="Completion %"/></LineChart>
-              </ResponsiveContainer>
+              <div style={{display:'flex', alignItems:'flex-end', gap:8, height:180, padding:'12px 0'}}>
+                {trendData.map((item, i) => (
+                  <div key={i} style={{flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:4}}>
+                    <div style={{fontSize:10, color:'#6B7280'}}>{item.completion}%</div>
+                    <div style={{width:'100%', height:(item.completion * 1.2), background:'#2563EB', borderRadius:4, minHeight:8}} title={`${item.month}: ${item.completion}%`}/>
+                    <div style={{fontSize:10, fontWeight:500, color:'#374151'}}>{item.month}</div>
+                  </div>
+                ))}
+              </div>
             </div></Card>
           </div>
           <div className="space-y-4">
@@ -542,9 +586,9 @@ const CommitmentDetail = ({commitment:c, onBack, canEdit}) => {
   );
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // REPORTING MODULE
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 const Reporting = ({commitments, currentUser}) => {
   const [submitting,setSubmitting]=useState(null), [submitted,setSubmitted]=useState({}),
@@ -578,9 +622,9 @@ const Reporting = ({commitments, currentUser}) => {
             <div className="flex gap-2">{["Green","Amber","Red"].map(s=>(
               <button key={s} onClick={()=>setForm(f=>({...f,status:s}))} style={{flex:1,padding:"10px",borderRadius:8,fontSize:13,fontWeight:500,border:form.status===s?"2px solid #111827":"2px solid #E5E7EB",background:form.status===s?STATUS_BG[s]:"#FFF",color:STATUS_COLORS[s],cursor:"pointer"}}>{s}</button>
             ))}</div></div>
-          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Completion %: <span style={{color:"#2563EB",fontWeight:700}}>{form.completion}%</span></label><input type="range" min="0" max="100" value={form.completion} onChange={e=>setForm(f=>({...f,completion:+e.target.value}))}/</div>
+          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Completion %: <span style={{color:"#2563EB",fontWeight:700}}>{form.completion}%</span></label><input type="range" min="0" max="100" value={form.completion} onChange={e=>setForm(f=>({...f,completion:+e.target.value}))}/></div>
           <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Narrative Update <span style={{color:"#9CA3AF"}}>(50-500 chars)</span></label><textarea value={form.narrative} onChange={e=>setForm(f=>({...f,narrative:e.target.value}))} rows={4} style={{width:"100%",border:"1px solid #D1D5DB",borderRadius:8,padding:"8px 12px",fontSize:13,resize:"vertical"}} placeholder="Describe progress, blockers, and key activities..."/><div style={{fontSize:11,color:"#9CA3AF",marginTop:2}}>{form.narrative.length}/500</div></div>
-          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Budget Utilization: <span style={{color:"#2563EB",fontWeight:700}}>{form.budgetUtil}%</span></label><input type="range" min="0" max="100" value={form.budgetUtil} onChange={e=>setForm(f=>({...f,budgetUtil:+e.target.value}))}/</div>
+          <div><label style={{display:"block",fontSize:13,fontWeight:500,marginBottom:6}}>Budget Utilization: <span style={{color:"#2563EB",fontWeight:700}}>{form.budgetUtil}%</span></label><input type="range" min="0" max="100" value={form.budgetUtil} onChange={e=>setForm(f=>({...f,budgetUtil:+e.target.value}))}/></div>
           <div className="flex gap-3" style={{paddingTop:8}}>
             <button onClick={()=>setSubmitting(null)} style={{flex:1,padding:"10px",border:"1px solid #D1D5DB",borderRadius:8,fontSize:13,fontWeight:500,background:"#FFF",cursor:"pointer"}}>Cancel</button>
             <button onClick={()=>handleSubmit(submitting)} style={{flex:1,padding:"10px",background:form.narrative.length>=50?"#2563EB":"#93C5FD",color:"#FFF",borderRadius:8,fontSize:13,fontWeight:500,border:"none",cursor:form.narrative.length>=50?"pointer":"not-allowed"}} disabled={form.narrative.length<50}>Submit Update</button>
@@ -591,9 +635,9 @@ const Reporting = ({commitments, currentUser}) => {
   );
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // DOCUMENT UPLOAD
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 const DocUpload = () => {
   const [uploading,setUploading]=useState(false), [extracted,setExtracted]=useState(null);
@@ -607,7 +651,7 @@ const DocUpload = () => {
           {uploading?<div><div className="spinner"></div><div style={{fontSize:13,fontWeight:500,marginTop:12}}>Extracting commitment data with AI...</div><div style={{fontSize:12,color:"#6B7280",marginTop:4}}>Analyzing document structure</div></div>
           :<div><Icons.upload size={48} color="#9CA3AF" style={{margin:"0 auto 16px"}}/><div style={{fontSize:13,fontWeight:500}}>Drag & drop your document here, or click to browse</div><div style={{fontSize:12,color:"#6B7280",marginTop:8}}>PDF, DOCX up to 10 MB · Click to try demo extraction</div></div>}
         </div>
-      </Card>
+      </div></Card>
       {extracted&&<Card><div style={{padding:20}}>
         <div className="flex items-center justify-between" style={{marginBottom:16}}>
           <h3 className="flex items-center gap-2" style={{fontSize:14,fontWeight:600}}><Icons.check size={16} color="#16A34A"/>AI Extracted Fields <span style={{fontSize:11,fontWeight:400,color:"#6B7280",background:"#F0FDF4",padding:"2px 8px",borderRadius:20}}>{extracted.confidence}% confidence</span></h3>
@@ -632,9 +676,9 @@ const DocUpload = () => {
   );
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // COMPLIANCE
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 const Compliance = ({commitments}) => {
   const mc = MINISTRIES.map(m=>{const t=commitments.filter(c=>c.ministry===m.id).length;const s=Math.floor(t*(m.id==="MONS"?0.6:m.id==="MOH"?0.8:1));return{...m,total:t,submitted:s,rate:t?Math.round(s/t*100):0};}).filter(m=>m.total>0);
@@ -670,9 +714,9 @@ const Compliance = ({commitments}) => {
   );
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // CREATE COMMITMENT
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 const CreateCommitment = ({onBack}) => {
   const [saved,setSaved]=useState(false);
@@ -705,9 +749,9 @@ const CreateCommitment = ({onBack}) => {
   );
 };
 
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 // MAIN APP
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════
 
 function App() {
   const [currentUser,setCurrentUser]=useState(USERS[0]);
@@ -749,14 +793,14 @@ function App() {
         <CommitmentList commitments={mc} onView={viewCommitment}/>
       </div>;
     }
-    if(page==="create") return <CreateCommitment onBack={()=>setPage("commitments")}/>
-    if(page==="dashboard") return <Dashboard commitments={visible} onDrillDown={drillDown} onViewCommitment={viewCommitment}/>
-    if(page==="commitments") return <CommitmentList commitments={visible} onView={viewCommitment} canCreate={isPMO} onCreate={()=>setPage("create")}/>
-    if(page==="reporting") return <Reporting commitments={COMMITMENTS} currentUser={currentUser}/>
-    if(page==="compliance") return <Compliance commitments={COMMITMENTS}/>
-    if(page==="upload") return <DocUpload/>
-    if(page==="users") return <div className="space-y-4"><h1 style={{fontSize:24,fontWeight:700}}>User Management</h1><Card><div style={{overflowX:"auto"}}><table style={{width:"100%",fontSize:13}}><thead><tr style={{background:"#F9FAFB",borderBottom:"1px solid #E5E7EB"}}><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Name</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Role</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Ministry</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Email</th></tr></thead><tbody>{USERS.map(u=><tr key={u.id} style={{borderBottom:"1px solid #F3F4F6"}}><td style={{padding:"10px 16px",fontWeight:500}}>{u.name}</td><td style={{padding:"10px 16px"}}><span style={{fontSize:11,padding:"2px 8px",borderRadius:20,background:u.role==="PMO Admin"?"#DBEAFE":u.role.includes("Executive")?"#F3E8FF":u.role==="Ministry Admin"?"#DCFCE7":"#F3F4F6",color:u.role==="PMO Admin"?"#1D4ED8":u.role.includes("Executive")?"#7C3AED":u.role==="Ministry Admin"?"#15803D":"#374151"}}>{u.role}</span></td><td style={{padding:"10px 16px",color:"#4B5563",fontSize:12}}>{u.ministry?MINISTRIES.find(m=>m.id===u.ministry)?.name:"All Ministries"}</td><td style={{padding:"10px 16px",color:"#6B7280",fontSize:12}}>{u.email}</td></tr>)}</tbody></table></div></Card></div>
-    return <Dashboard commitments={visible} onDrillDown={drillDown} onViewCommitment={viewCommitment}/>
+    if(page==="create") return <CreateCommitment onBack={()=>setPage("commitments")}/>;
+    if(page==="dashboard") return <Dashboard commitments={visible} onDrillDown={drillDown} onViewCommitment={viewCommitment}/>;
+    if(page==="commitments") return <CommitmentList commitments={visible} onView={viewCommitment} canCreate={isPMO} onCreate={()=>setPage("create")}/>;
+    if(page==="reporting") return <Reporting commitments={COMMITMENTS} currentUser={currentUser}/>;
+    if(page==="compliance") return <Compliance commitments={COMMITMENTS}/>;
+    if(page==="upload") return <DocUpload/>;
+    if(page==="users") return <div className="space-y-4"><h1 style={{fontSize:24,fontWeight:700}}>User Management</h1><Card><div style={{overflowX:"auto"}}><table style={{width:"100%",fontSize:13}}><thead><tr style={{background:"#F9FAFB",borderBottom:"1px solid #E5E7EB"}}><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Name</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Role</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Ministry</th><th style={{textAlign:"left",padding:"12px 16px",fontSize:11,fontWeight:500,color:"#6B7280"}}>Email</th></tr></thead><tbody>{USERS.map(u=><tr key={u.id} style={{borderBottom:"1px solid #F3F4F6"}}><td style={{padding:"10px 16px",fontWeight:500}}>{u.name}</td><td style={{padding:"10px 16px"}}><span style={{fontSize:11,padding:"2px 8px",borderRadius:20,background:u.role==="PMO Admin"?"#DBEAFE":u.role.includes("Executive")?"#F3E8FF":u.role==="Ministry Admin"?"#DCFCE7":"#F3F4F6",color:u.role==="PMO Admin"?"#1D4ED8":u.role.includes("Executive")?"#7C3AED":u.role==="Ministry Admin"?"#15803D":"#374151"}}>{u.role}</span></td><td style={{padding:"10px 16px",color:"#4B5563",fontSize:12}}>{u.ministry?MINISTRIES.find(m=>m.id===u.ministry)?.name:"All Ministries"}</td><td style={{padding:"10px 16px",color:"#6B7280",fontSize:12}}>{u.email}</td></tr>)}</tbody></table></div></Card></div>;
+    return <Dashboard commitments={visible} onDrillDown={drillDown} onViewCommitment={viewCommitment}/>;
   };
 
   return (
@@ -768,8 +812,8 @@ function App() {
         </div>
         <nav style={{flex:1,padding:8}} className="space-y-1">
           {navItems.map(item=>(
-            <button key={item.id} className={`sidebar-nav-btn ${page===item.id||(item.id==="dashboard"&&page==="drilldown")?"active":""}`} onClick={()=>{setPage(item.id);setDrillMinistry(null);setSelectedCommitment(null);}}
-              ><item.icon size={20}/>{!collapsed&&item.label}
+            <button key={item.id} className={`sidebar-nav-btn ${page===item.id||(item.id==="dashboard"&&page==="drilldown")?"active":""}`} onClick={()=>{setPage(item.id);setDrillMinistry(null);setSelectedCommitment(null);}}>
+              <item.icon size={20}/>{!collapsed&&item.label}
             </button>
           ))}
         </nav>
@@ -794,21 +838,3 @@ ReactDOM.render(<App/>, document.getElementById("root"));
 </script>
 </body>
 </html>
-lassName="flex items-center gap-2" style={{fontSize:14,fontWeight:600,marginBottom:12}}><Icons.alert size={16} color="#DC2626"/>At-Risk Commitments ({red} Red)</h3>
-        <div className="grid grid-cols-2 gap-3">{commitments.filter(c=>c.status==="Red").map(c=>(
-          <div key={c.id} className="flex items-center gap-3" style={{padding:12,background:"#FEF2F2",borderRadius:8,cursor:"pointer"}} onClick={()=>onViewCommitment(c.id)}>
-            <div style={{flex:1}}><div style={{fontSize:13,fontWeight:500}}>{c.title}</div><div style={{fontSize:11,color:"#6B7280"}}>{MINISTRIES.find(m=>m.id===c.ministry)?.name} · {c.completion}%</div></div>
-            <Badge status="Red" small/><Icons.chevronRight size={14} color="#9CA3AF"/>
-          </div>
-        ))}</div>
-      </Card></div>
-    </div>
-  );
-};
-
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
-// COMMITMENT LIST
-// ══════════════════════════════════════════════════════════════════════════════════════════════════════════════
-
-const CommitmentList = ({commitments, onView, canCreate, onCreate}) => {
-  const [search,setSear
